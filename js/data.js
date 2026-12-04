@@ -2,7 +2,7 @@
    Everything here is DEMO data. Dates are generated relative to "now" so the demo always looks fresh. */
 (function (R) {
   'use strict';
-  const KEY = 'rootora.demo.v3';
+  const KEY = 'rootora.demo.v4';
   const SEED_VERSION = 3;
   const IST = 'Asia/Kolkata';
   const DAY = 86400000;
@@ -11,19 +11,19 @@
   R.LANGUAGES = [
     {
       code: 'hi', name: 'Hindi', native: 'हिन्दी', script: 'Devanagari', fontClass: 'hi', greeting: 'नमस्ते', greetingEn: 'Namaste',
-      color: '#D9772B', speakers: '600M+', tagline: 'The language of a billion stories',
+      color: '#E34234', bg: '#E34234', fg: '#FFFFFF', speakers: '600M+', tagline: 'The language of a billion stories',
       description: 'From Panchatantra fables to Bollywood songs — children learn to read Devanagari, speak with grandparents and enjoy stories that travel across India.',
       letters: ['अ', 'आ', 'क', 'ख', 'ग', 'म', 'र', 'स'], words: [['माँ', 'maa', 'mother'], ['घर', 'ghar', 'home'], ['दोस्त', 'dost', 'friend']],
     },
     {
       code: 'as', name: 'Assamese', native: 'অসমীয়া', script: 'Assamese', fontClass: 'as', greeting: 'নমস্কাৰ', greetingEn: 'Nomoskar',
-      color: '#E34222', speakers: '15M+', tagline: 'Songs of the Brahmaputra',
+      color: '#9C78DC', bg: '#CBB3E8', fg: '#141116', speakers: '15M+', tagline: 'Songs of the Brahmaputra',
       description: 'The language of Bihu, borgeet and the gamosa. Learn to speak, read and write Assamese with teachers from Guwahati, Jorhat and beyond.',
       letters: ['অ', 'আ', 'ক', 'খ', 'ৰ', 'ৱ', 'ম', 'স'], words: [['আই', 'aai', 'mother'], ['ঘৰ', 'ghor', 'home'], ['বন্ধু', 'bondhu', 'friend']],
     },
     {
       code: 'bn', name: 'Bengali', native: 'বাংলা', script: 'Bengali', fontClass: 'bn', greeting: 'নমস্কার', greetingEn: 'Nomoshkar',
-      color: '#0E7C6B', speakers: '270M+', tagline: 'The sweetest tongue',
+      color: '#A8D61A', bg: '#D4FF3F', fg: '#141116', speakers: '270M+', tagline: 'The sweetest tongue',
       description: 'Rabindranath Tagore’s language. Rhymes, Durga Puja stories, Pohela Boishakh songs and everyday conversation for the whole family.',
       letters: ['অ', 'আ', 'ক', 'খ', 'গ', 'ঙ', 'ম', 'স'], words: [['মা', 'maa', 'mother'], ['বাড়ি', 'baari', 'home'], ['বন্ধু', 'bondhu', 'friend']],
     },

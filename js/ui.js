@@ -1,239 +1,357 @@
-/* Rootora demo — shared layout & components */
+/* Rootora v2 — layout & components */
 (function (R) {
   'use strict';
   const e = R.esc, I = R.icon;
 
+  // ---------- Artwork (drawn in SVG, recolours with the page accent) ----------
+  let n = 0;
+  const uid = () => `a${++n}`;
+  const LANG_ACCENT = { hi: '#FF5A1F', as: '#C2341B', bn: '#F29A2E' };
+  R.langAccent = (code) => LANG_ACCENT[code] || '#FF5A1F';
+  const star4 = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${fill}" d="M0-12C.6-3.6 3.6-.6 12 0 3.6.6.6 3.6 0 12-.6 3.6-3.6.6-12 0-3.6-.6-.6-3.6 0-12z"/>`;
+
+  /** Hero: glossy black sphere with a native letter, wrapped in flowing accent ribbons. */
+  R.heroArt = (letter = 'अ', cls = 'hi') => {
+    const k = uid();
+    return `<svg viewBox="0 0 640 640" aria-hidden="true">
+      <defs>
+        <radialGradient id="${k}s" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#6a6a6a"/><stop offset=".42" stop-color="#1d1d1d"/><stop offset="1" stop-color="#030303"/></radialGradient>
+        <radialGradient id="${k}r" cx=".78" cy=".82" r=".55"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".95"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="${k}b" x1="0" x2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity="0"/><stop offset=".45" style="stop-color:var(--accent)"/><stop offset=".62" stop-color="#FFD9C7"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient>
+        <linearGradient id="${k}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient>
+        <filter id="${k}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="${k}f2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+      </defs>
+      <g class="spin-slow"><circle cx="320" cy="320" r="292" fill="none" stroke="#111" stroke-opacity=".12"/><circle cx="320" cy="28" r="4" fill="#111"/></g>
+      <path class="flow" d="M10 440 C 170 300, 390 560, 640 330" fill="none" stroke="url(#${k}b)" stroke-width="46" filter="url(#${k}f)" opacity=".75"/>
+      <path class="flow" d="M30 210 C 200 120, 470 380, 630 250" fill="none" stroke="url(#${k}b)" stroke-width="22" filter="url(#${k}f)" opacity=".55" style="animation-duration:8s"/>
+      <g class="bob">
+        <ellipse cx="330" cy="560" rx="150" ry="18" fill="#000" opacity=".18" filter="url(#${k}f)"/>
+        <circle cx="320" cy="320" r="178" fill="url(#${k}s)"/>
+        <circle cx="320" cy="320" r="178" fill="url(#${k}r)"/>
+        <ellipse cx="262" cy="232" rx="70" ry="38" transform="rotate(-28 262 232)" fill="#fff" opacity=".22" filter="url(#${k}f)"/>
+        <text x="320" y="330" text-anchor="middle" dominant-baseline="central" class="${cls}" font-size="210" fill="url(#${k}g)">${letter}</text>
+      </g>
+      <path class="flow" d="M40 300 C 220 210, 400 470, 620 440" fill="none" stroke="url(#${k}b)" stroke-width="12" stroke-linecap="round" style="animation-duration:5s"/>
+      <path d="M60 330 C 240 250, 400 490, 610 470" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" filter="url(#${k}f2)"/>
+      <circle cx="540" cy="520" r="26" style="fill:var(--accent)" class="bob"/>
+      ${star4(560, 110, 1.4, '#111')}${star4(88, 560, 1, 'var(--accent)')}${star4(112, 120, .7, '#111')}
+    </svg>`;
+  };
+
+  /** Glossy black torus with accent glow — used for process, auth and next-class cards. */
+  R.knot = ({ cls = 'knot-svg' } = {}) => {
+    const k = uid();
+    return `<svg class="${cls}" viewBox="0 0 600 420" aria-hidden="true">
+      <defs>
+        <linearGradient id="${k}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".35" stop-color="#0c0c0c"/><stop offset=".7" stop-color="#262626"/><stop offset="1" stop-color="#050505"/></linearGradient>
+        <linearGradient id="${k}b" x1="0" x2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity="0"/><stop offset=".5" style="stop-color:var(--accent)"/><stop offset=".65" stop-color="#FFD9C7"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient>
+        <filter id="${k}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="${k}f2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+      </defs>
+      <ellipse class="flow" cx="300" cy="215" rx="270" ry="92" transform="rotate(-12 300 215)" fill="none" stroke="url(#${k}b)" stroke-width="26" filter="url(#${k}f)" opacity=".8"/>
+      <g class="bob">
+        <ellipse cx="300" cy="210" rx="170" ry="104" transform="rotate(-18 300 210)" fill="none" stroke="url(#${k}t)" stroke-width="62"/>
+        <ellipse cx="300" cy="210" rx="196" ry="128" transform="rotate(-18 300 210)" fill="none" style="stroke:var(--accent)" stroke-width="7" stroke-dasharray="260 700" stroke-dashoffset="-380" filter="url(#${k}f2)" opacity=".95"/>
+        <ellipse cx="300" cy="210" rx="146" ry="80" transform="rotate(-18 300 210)" fill="none" style="stroke:var(--accent)" stroke-width="5" stroke-dasharray="160 700" stroke-dashoffset="-40" filter="url(#${k}f2)" opacity=".8"/>
+        <ellipse cx="300" cy="210" rx="180" ry="114" transform="rotate(-18 300 210)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 900" stroke-dashoffset="-560" opacity=".55" filter="url(#${k}f2)"/>
+      </g>
+      <path class="flow" d="M20 300 C 160 380, 420 120, 590 170" fill="none" stroke="url(#${k}b)" stroke-width="8" stroke-linecap="round"/>
+      ${star4(46, 130, 1.1, 'currentColor')}${star4(560, 330, .8, 'var(--accent)')}
+    </svg>`;
+  };
+
+  /** About image: architecture planes, accent sun, parent and child walking together. */
+  R.familyArt = () => {
+    const k = uid();
+    const people = `<circle cx="402" cy="236" r="10.5"/><path d="M391 250q11-6 22 0l6 56-4 34h-8l-4-30-3 30h-8l-5-34z"/>
+      <path d="M414 276l20 14" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="444" cy="282" r="8"/><path d="M436 293q8-4 16 0l4 34-4 13h-5l-2-14-2 14h-5l-4-13z"/>`;
+    return `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="${k}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E1DC"/><stop offset="1" stop-color="#C9C5BF"/></linearGradient>
+        <linearGradient id="${k}w" x1="0" x2="1"><stop offset="0" stop-color="#8E8A85"/><stop offset="1" stop-color="#55524E"/></linearGradient>
+        <linearGradient id="${k}fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDEAE6"/><stop offset="1" stop-color="#B9B5AF"/></linearGradient>
+        <radialGradient id="${k}sun" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FFB089"/><stop offset=".55" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></radialGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#${k}bg)"/>
+      <circle cx="430" cy="200" r="138" fill="url(#${k}sun)"/>
+      <polygon points="0,0 230,0 175,420 0,420" fill="url(#${k}w)"/>
+      <polygon points="0,90 230,0 205,170 0,250" fill="#3E3B38" opacity=".55"/>
+      <polygon points="120,420 300,300 640,318 640,420" fill="url(#${k}fl)"/>
+      <polygon points="175,420 300,300 330,300 230,420" fill="#fff" opacity=".35"/>
+      <g fill="#141414">${people}</g>
+      <g fill="#141414" opacity=".18" transform="translate(0 680) scale(1 -1)">${people}</g>
+    </svg>`;
+  };
+
+  /** Language card art: the native script word, glossy, in that language's colour. */
+  R.langArt = (l) => {
+    const k = uid(); const c = R.langAccent(l.code);
+    return `<svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="#111"/></linearGradient>
+        <linearGradient id="${k}r" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>
+        <filter id="${k}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <path d="M-10 150 C 90 90, 230 210, 370 110" fill="none" stroke="url(#${k}r)" stroke-width="26" filter="url(#${k}f)" opacity=".7"/>
+      <ellipse cx="180" cy="182" rx="120" ry="10" fill="#000" opacity=".18" filter="url(#${k}f)"/>
+      <text x="180" y="132" text-anchor="middle" class="${l.fontClass}" font-size="${l.native.length > 4 ? 92 : 110}" fill="url(#${k}g)">${l.native}</text>
+      <path d="M10 168 C 110 120, 240 220, 350 140" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    </svg>`;
+  };
+
+  /** Teacher "portrait": dark studio card, sun in the teacher's language colour, big initials. */
+  R.portraitArt = (t) => {
+    const k = uid(); const c = R.langAccent(t.teacher.languages[0]);
+    const h = [...t.id].reduce((s, ch) => s + ch.charCodeAt(0), 0);
+    const sx = 200 + (h % 5) * 30, sy = 110 + (h % 3) * 20;
+    return `<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="${k}bg" cx=".5" cy=".35" r=".9"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>
+        <radialGradient id="${k}s" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".85"/></radialGradient>
+        <linearGradient id="${k}i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+        <linearGradient id="${k}fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient>
+      </defs>
+      <rect width="400" height="330" fill="url(#${k}bg)"/>
+      <circle cx="${sx}" cy="${sy}" r="92" fill="url(#${k}s)"/>
+      <polygon points="0,330 0,250 400,170 400,330" fill="#1a1a1a" opacity=".85"/>
+      <line x1="0" y1="250" x2="400" y2="170" stroke="#fff" stroke-opacity=".12"/>
+      <text x="384" y="215" text-anchor="end" font-family="Archivo, sans-serif" font-weight="900" font-stretch="125%" font-size="140" letter-spacing="-6" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5">${R.esc(R.initials(t.name))}</text>
+      <rect width="400" height="330" fill="url(#${k}fade)"/>
+    </svg>`;
+  };
+
+  R.glowStar = () => {
+    const k = uid();
+    return `<svg class="glow" viewBox="0 0 260 260" aria-hidden="true"><defs><radialGradient id="${k}" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".7"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${k}l" x1="0" x2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity="0"/><stop offset=".5" stop-color="#FFE0D3"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient></defs>
+      <circle cx="130" cy="130" r="120" fill="url(#${k})"/><rect x="0" y="128.5" width="260" height="3" fill="url(#${k}l)"/>${star4(130, 130, 2.2, '#FFE9DF')}</svg>`;
+  };
+
+  R.brandMark = (size = 36) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111"/><path d="M12 30V10h8.5c4.2 0 6.8 2.3 6.8 5.9 0 2.7-1.5 4.6-3.9 5.4L28.5 30h-5.3l-4.4-8.1H17V30zm5-12h3.2c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1H17z" fill="#fff"/><circle cx="31" cy="30" r="3.2" style="fill:var(--accent)"/></svg>`;
+
   // ---------- Navigation ----------
-  const NAV = [['#/languages', 'Languages'], ['#/teachers', 'Teachers'], ['#/programs', 'Programmes'], ['#/timetable', 'Timetable'], ['#/pricing', 'Pricing'], ['#/about', 'About']];
+  const NAV = [['#/', 'Home'], ['#/languages', 'Languages'], ['#/teachers', 'Teachers'], ['#/programs', 'Programmes'], ['#/pricing', 'Pricing'], ['#/about', 'About'], ['#/contact', 'Contact']];
   R.dashHome = (u) => (u.role === 'teacher' ? '#/teach' : u.role === 'admin' ? '#/admin' : '#/learn');
 
   R.navHtml = (path) => {
     const me = R.me();
     const unread = me ? R.db.state.emails.filter((m) => m.toUserId === me.id && !m.read).length : 0;
-    const links = NAV.map(([h, l]) => `<a href="${h}" class="${path.startsWith(h.slice(1)) ? 'active' : ''}">${l}</a>`).join('');
+    const isActive = (h) => (h === '#/' ? path === '/' : path.startsWith(h.slice(1)));
     const right = me
-      ? `<a class="btn sm ghost hide-m" href="${R.dashHome(me)}">${I('grid', 16)} Dashboard</a>
-         <div class="menu" id="userMenu">
-           <button class="row" style="gap:8px" aria-haspopup="true" aria-label="Account menu">
-             ${R.avatar(me)}${unread ? '<span class="badge hot" style="margin-left:-14px;margin-top:-22px;padding:1px 6px">' + unread + '</span>' : ''}
-           </button>
-           <div class="menu-pop">
-             <div class="head"><div class="h4">${e(me.name)}</div><div class="tiny muted">${e(me.email)} · ${me.role === 'learner' ? 'Parent / Learner' : me.role === 'teacher' ? 'Teacher' : 'Admin'}</div></div>
+      ? `<a class="btn sm hide-m" href="${R.dashHome(me)}">Dashboard ${I('arrow', 16)}</a>
+         <div class="menu" id="userMenu"><button style="position:relative" aria-label="Account menu">${R.avatar(me)}${unread ? '<span class="dot-badge"></span>' : ''}</button>
+           <div class="menu-pop"><div style="padding:10px 12px 12px"><b>${e(me.name)}</b><div class="tiny muted">${e(me.email)}</div></div>
              <a href="${R.dashHome(me)}">${I('grid', 18)} Dashboard</a>
-             ${me.role !== 'admin' ? `<a href="${R.dashHome(me)}/inbox">${I('inbox', 18)} Inbox ${unread ? `<span class="badge hot" style="margin-left:auto">${unread}</span>` : ''}</a>` : ''}
-             ${me.role === 'learner' ? `<a href="#/teachers">${I('calendar', 18)} Book a class</a>` : ''}
-             <a href="${R.dashHome(me)}/${me.role === 'admin' ? 'settings' : 'profile'}">${I('settings', 18)} Settings</a>
-             <button data-action="logout">${I('logout', 18)} Sign out</button>
-           </div>
-         </div>`
-      : `<a class="btn sm ghost hide-m" href="#/signin">Sign in</a><a class="btn sm hot" href="#/register">Book a free class</a>`;
-    return `<header class="nav" id="nav"><div class="container">
-      <a href="#/" class="brand" aria-label="Rootora Academy home">${R.brandMark(38)}<span>Rootora<small>Academy</small></span></a>
-      <nav class="nav-links" aria-label="Main">${links}</nav>
+             ${me.role !== 'admin' ? `<a href="${R.dashHome(me)}/inbox">${I('inbox', 18)} Inbox${unread ? ` <span class="tag tomato" style="margin-left:auto;height:22px">${unread}</span>` : ''}</a><a href="${R.dashHome(me)}/profile">${I('settings', 18)} Settings</a>` : ''}
+             <button data-action="logout">${I('logout', 18)} Sign out</button></div></div>`
+      : `<a class="link hide-m" href="#/signin" style="margin-right:10px">Sign in</a><a class="btn sm hide-m" href="#/teachers">Book Free Class ${I('arrow', 16)}</a>`;
+    return `<header class="nav" id="nav"><div class="container bar">
+      <a href="#/" class="wordmark" aria-label="Rootora Academy home">${R.brandMark(36)}<span>Rootora Academy</span></a>
+      <nav class="nav-links" aria-label="Main">${NAV.map(([h, l]) => `<a href="${h}" class="${isActive(h) ? 'active' : ''}">${l}</a>`).join('')}</nav>
       <div class="nav-cta">${right}</div>
-      <button class="icon-btn nav-burger" data-action="drawer" aria-label="Open menu">${I('menu', 22)}</button>
+      <button class="icon-btn burger" data-action="drawer" aria-label="Menu">${I('menu', 22)}</button>
     </div></header>
-    <div class="drawer" id="drawer"><div class="scrim" data-action="drawer"></div><div class="panel">
-      <div class="row between" style="margin-bottom:12px"><span class="brand">${R.brandMark(34)} Rootora</span><button class="icon-btn" data-action="drawer" aria-label="Close menu">${I('x', 22)}</button></div>
-      <a class="dl" href="#/">Home ${I('arrowUR', 20)}</a>
-      ${NAV.map(([h, l]) => `<a class="dl" href="${h}">${l} ${I('arrowUR', 20)}</a>`).join('')}
-      <a class="dl" href="#/contact">Contact ${I('arrowUR', 20)}</a>
-      <div class="mt-3 stack">${me ? `<a class="btn block" href="${R.dashHome(me)}">${I('grid', 18)} My dashboard</a><button class="btn ghost block" data-action="logout">Sign out</button>` : `<a class="btn hot block" href="#/register">Book a free class</a><a class="btn ghost block" href="#/signin">Sign in</a>`}</div>
+    <div class="drawer" id="drawer"><div class="panel">
+      <div class="row between"><span class="wordmark">${R.brandMark(34)} Rootora</span><button class="icon-btn" data-action="drawer" aria-label="Close">${I('x', 24)}</button></div>
+      <nav class="mt-6">${NAV.map(([h, l]) => `<a class="dl" href="${h}">${l}</a>`).join('')}</nav>
+      <div class="row wrap" style="margin-top:auto">${me ? `<a class="btn accent" href="${R.dashHome(me)}">Dashboard</a><button class="btn" data-action="logout">Sign out</button>` : `<a class="btn accent" href="#/teachers">Book Free Class</a><a class="btn" href="#/signin">Sign in</a>`}</div>
     </div></div>`;
   };
 
-  R.footerHtml = () => `<footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#/" class="brand">${R.brandMark(40)}<span>Rootora<small style="color:rgba(249,235,215,.6)">Academy</small></span></a>
-          <p class="mt-2" style="max-width:26rem">Live Hindi, Assamese and Bengali classes for children growing up far from home. Your roots. Their future.</p>
-          <div class="row wrap mt-2">${R.LANGUAGES.map((l) => `<span class="chip" style="background:transparent;border-color:rgba(249,235,215,.2);color:var(--ivory)"><span class="${l.fontClass}">${l.native}</span></span>`).join('')}</div>
-        </div>
-        <div><h4>Learn</h4><a href="#/languages">Languages</a><a href="#/teachers">Find a teacher</a><a href="#/programs">Programmes & levels</a><a href="#/timetable">Global timetable</a><a href="#/pricing">Pricing</a></div>
-        <div><h4>Academy</h4><a href="#/about">About & leadership</a><a href="#/register?role=teacher">Teach with us</a><a href="#/contact">Contact & support</a><a href="#/signin">Parent sign in</a></div>
-        <div><h4>Support</h4><a href="mailto:hello@rootora.academy">hello@rootora.academy</a><a href="#/contact">International support</a><p class="small" style="opacity:.7;margin-top:8px">All class times are shown in your local time zone.</p></div>
+  R.ctaBanner = (title = 'Let’s Plant the <em>Roots</em> Together.', sub = 'Start with a free 30-minute class. No card needed.') => `<div class="cta" data-reveal>${R.glowStar()}
+      <div style="position:relative"><div class="h3">${title}</div><p class="small" style="opacity:.7;margin:6px 0 0">${sub}</p></div>
+      <a class="btn accent" href="#/teachers" style="position:relative">Book Free Class ${I('arrow', 16)}</a></div>`;
+
+  R.footerHtml = () => `<footer class="footer"><div class="container">
+      ${R.ctaBanner()}
+      <div class="top">
+        <a href="#/" class="wordmark">${R.brandMark(36)}<span>Rootora Academy</span></a>
+        <div class="footer-links">${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
+        <div class="social"><a href="#/contact" aria-label="Email">${I('mail', 17)}</a><a href="#/contact" aria-label="WhatsApp">${I('message', 17)}</a><a href="#/contact" aria-label="YouTube">${I('play', 17)}</a><a href="#/contact" aria-label="Instagram">${I('heart', 17)}</a></div>
       </div>
-      <div class="footer-big" aria-hidden="true">Your Roots. Their Future.</div>
-      <div class="row between wrap small" style="opacity:.65;border-top:1px solid rgba(249,235,215,.12);padding-top:20px">
-        <span>© ${new Date().getFullYear()} Rootora Academy · Demo build with sample data</span>
-        <span>Made with care for families across the world</span>
-      </div>
+      <div class="row between wrap mt-2 small muted"><span>© ${new Date().getFullYear()} Rootora Academy · Demo with sample data</span><span>Read · Write · <b class="accent-text">Speak</b></span></div>
     </div></footer>`;
 
-  // ---------- Demo switcher ----------
   R.demoBarHtml = () => {
     const me = R.me();
-    const opts = [
-      [null, 'Visitor', 'Browse the public website', 'globe'],
-      ['u1', 'Priya Sen — Parent', 'Learner dashboard (child: Aarav, 8)', 'users'],
-      ['t3', 'Moumita Das — Teacher', 'Teacher dashboard (Bengali)', 'cap'],
-      ['a1', 'Rootora Admin', 'Academy admin overview', 'shield'],
-    ];
-    return `<div class="demo-bar" id="demoBar">
-      <div class="demo-pop" role="menu">
-        <div style="padding:8px 10px 10px"><div class="eyebrow plain" style="color:var(--emerald)">Demo mode</div><div class="tiny muted mt-1">Switch view instantly. All data is sample data stored in this browser.</div></div>
-        ${opts.map(([uid, t, s, ic]) => `<button class="opt ${(me?.id || null) === uid ? 'on' : ''}" data-action="demo-as" data-uid="${uid || ''}"><span class="icon-tile" style="width:38px;height:38px;border-radius:12px">${I(ic, 18)}</span><span><b class="small" style="display:block">${t}</b><span class="tiny muted">${s}</span></span></button>`).join('')}
-        <hr class="rule" style="margin:8px 0">
-        <button class="opt" data-action="demo-reset"><span class="icon-tile warm" style="width:38px;height:38px;border-radius:12px">${I('refresh', 18)}</span><span><b class="small" style="display:block">Reset demo data</b><span class="tiny muted">Fresh classes, live class in ~8 min</span></span></button>
-      </div>
-      <button class="demo-pill" data-action="demo-toggle"><span class="live-dot"></span><span class="txt">Demo · ${me ? e(me.name.split(' ')[0]) : 'Visitor'}</span>${I('chevD', 16)}</button>
-    </div>`;
+    const opts = [[null, 'Visitor', 'Public website'], ['u1', 'Parent · Priya', 'Learner dashboard'], ['t3', 'Teacher · Moumita', 'Teacher dashboard'], ['a1', 'Admin', 'Academy overview']];
+    return `<div class="demo" id="demoBar"><div class="demo-pop">
+      <div class="label muted" style="padding:10px 14px 6px">View demo as</div>
+      ${opts.map(([u, t, s]) => `<button class="${(me?.id || null) === u ? 'on' : ''}" data-action="demo-as" data-uid="${u || ''}"><b class="small">${t}</b><div class="tiny muted">${s}</div></button>`).join('')}
+      <div class="hr" style="margin:6px 0"></div>
+      <button data-action="demo-reset"><b class="small">Reset demo data</b><div class="tiny muted">Adds a class starting in ~8 min</div></button>
+    </div><button class="demo-pill" data-action="demo-toggle"><span class="live"></span>Demo · ${me ? e(me.name.split(' ')[0]) : 'Visitor'}</button></div>`;
   };
 
   // ---------- Components ----------
-  R.stars = (rating, count) => rating ? `<span class="stars">${I('star', 16)} ${rating.toFixed(1)}${count !== undefined ? `<span class="muted" style="font-weight:500">(${count})</span>` : ''}</span>` : '<span class="badge">New</span>';
-  R.langChip = (code) => { const l = R.lang(code); return `<span class="chip dot" style="--c:${l.color}">${l.name}</span>`; };
+  R.stars = (rating, count) => rating ? `<span class="stars">${I('star', 14)} ${rating.toFixed(1)}${count !== undefined ? ` <span class="muted" style="font-weight:500">(${count})</span>` : ''}</span>` : '<span class="tag ghost">New</span>';
+  R.langChip = (code) => { const l = R.lang(code); return `<span class="tag dot" style="--c:${R.langAccent(code)}">${l.name}</span>`; };
 
   R.teacherCard = (t, { d = 0 } = {}) => {
     const st = R.teacherStats(t.id);
-    const next = R.slots(t.id, 60, 7)[0];
-    const tz = R.myTz();
-    return `<a href="#/teachers/${t.id}" class="card hover t-card" data-reveal style="--d:${d}">
-      <div class="top">${R.avatar(t, 'lg')}
-        <div style="min-width:0"><div class="row" style="gap:6px"><span class="h4">${e(t.name)}</span>${t.teacher.calendar ? `<span class="verified" title="Verified teacher">${I('shield', 16)}</span>` : ''}</div>
-        <div class="small muted">${e(t.city)}, India · ${t.teacher.years} yrs teaching</div>
-        <div class="mt-1">${R.stars(st.rating, st.reviews)}</div></div>
-      </div>
-      <p class="small mb-0" style="color:var(--ink-2);margin:0">${e(t.teacher.headline)}</p>
-      <div class="row wrap" style="gap:6px">${t.teacher.languages.map(R.langChip).join('')}${t.teacher.specialties.slice(0, 2).map((s) => `<span class="chip">${e(s)}</span>`).join('')}</div>
-      <div class="meta"><span>${I('video', 15)} ${st.lessons.toLocaleString()} lessons</span><span>${I('users', 15)} ${st.students} students</span></div>
-      <div class="foot">
-        <div class="price">${R.money(t.teacher.rate)}<small> / hour</small></div>
-        <div class="tiny" style="text-align:right">${next ? `<span class="muted">Next free</span><br><b>${R.fDay(next, tz)}, ${R.fTime(next, tz)}</b>` : '<span class="muted">Fully booked this week</span>'}</div>
-      </div>
+    return `<a href="#/teachers/${t.id}" class="tcard" data-reveal style="--d:${d}">
+      <div class="portrait">${R.portraitArt(t)}<div class="cap"><div><b>${e(t.name)}</b><span>${t.teacher.languages.map((c) => R.lang(c).name).join(' · ')} · ${t.teacher.years} yrs</span></div><span class="circle-btn lite">${I('arrowUR', 16)}</span></div></div>
+      <div class="info"><div class="price">$${t.teacher.rate}<small> / hour</small></div>${R.stars(st.rating, st.reviews)}</div>
     </a>`;
   };
 
-  R.langCard = (l, { d = 0 } = {}) => {
-    const n = R.teachers({ language: l.code }).length;
-    return `<a href="#/languages/${l.code}" class="lang-card" style="--lc:${l.color};--d:${d}" data-reveal>
-      <div class="row between"><span class="chip">${l.speakers} speakers</span><span class="chip">${R.plural(n, 'teacher')}</span></div>
-      <div class="native ${l.fontClass}">${l.native}</div>
-      <div class="name">${l.name} · <em>${e(l.tagline)}</em></div>
-      <p>${e(l.description)}</p>
-      <div class="foot"><span class="${l.fontClass}" style="font-size:1.5rem">${l.greeting} <span style="font-family:var(--font-ui);font-size:.8rem;opacity:.8">“${l.greetingEn}”</span></span><span class="orb-btn sm">${I('arrowUR', 20)}</span></div>
-      <div class="glyph ${l.fontClass}" aria-hidden="true">${l.letters[0]}</div>
+  R.langPanel = (l, { d = 0 } = {}) => `<a href="#/languages/${l.code}" class="lang" style="--d:${d}" data-reveal>
+      <div class="body"><span class="ic">${I(l.code === 'hi' ? 'book' : l.code === 'as' ? 'music' : 'pen', 16)}</span>
+        <div class="t">${l.name}<br>Programme</div><div class="s">${e(l.tagline)} · ${R.teachers({ language: l.code }).length} teachers</div></div>
+      <span class="circle-btn go">${I('arrowUR', 16)}</span>
+      <div class="art">${R.langArt(l)}</div>
     </a>`;
+
+
+  // ---------- v4 decoration helpers ----------
+  R.sparkle = (size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.4 6.6 1.6 10.6 12 12-10.4 1.4-11.6 5.4-12 12-.4-6.6-1.6-10.6-12-12C10.4 10.6 11.6 6.6 12 0z"/></svg>`;
+  R.twinkle = (style, size = 22, ink = false) => `<span class="twinkle ${ink ? 'ink' : ''}" style="${style}" aria-hidden="true">${R.sparkle(size)}</span>`;
+  R.dots = (style) => `<span class="dots" style="${style}" aria-hidden="true"></span>`;
+  R.ghost = (text, style) => `<span class="ghost-num" style="${style}" aria-hidden="true">${text}</span>`;
+  R.curveBg = (v = 'a') => {
+    const paths = {
+      a: '<path d="M-20 420 C 300 120, 700 560, 1460 160"/><path class="o" d="M-20 470 C 320 200, 760 600, 1460 230"/>',
+      b: '<path d="M-20 120 C 420 420, 900 -40, 1460 360"/><path class="o" d="M-20 170 C 460 470, 940 10, 1460 410"/>',
+      c: '<path d="M1460 80 C 1000 380, 500 80, -20 520"/>',
+    };
+    return `<svg class="curve-bg" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"><g vector-effect="non-scaling-stroke">${paths[v].replace(/<path /g, '<path vector-effect="non-scaling-stroke" ')}</g></svg>`;
+  };
+  let sb = 0;
+  R.spinBadge = (text = 'Book a free class • 30 minutes • ', href = '#/teachers') => {
+    const id = `sb${++sb}`;
+    return `<a class="spin-badge" href="${href}" aria-label="${R.esc(text)}"><svg class="ring-text" viewBox="0 0 132 132"><defs><path id="${id}" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><text><textPath href="#${id}">${R.esc(text.repeat(2).slice(0, 52))}</textPath></text></svg><span class="core">${R.icon('arrowUR', 22)}</span></a>`;
+  };
+  R.band = (words) => {
+    const cls = ['f', '', 'o', ''];
+    const one = words.map((w, i) => `<span class="w ${cls[i % 4]}">${R.esc(w)}</span><span class="s">${R.sparkle(26)}</span>`).join('');
+    return `<div class="band" aria-hidden="true"><div class="track">${one}${one}</div></div>`;
+  };
+  R.miniSpark = (vals) => {
+    const max = Math.max(...vals), min = Math.min(...vals);
+    const d = vals.map((v, i) => `${i ? 'L' : 'M'}${(i * 90) / (vals.length - 1)},${24 - ((v - min) / (max - min || 1)) * 20}`).join(' ');
+    return `<svg class="sp" viewBox="0 0 90 26" aria-hidden="true"><path d="${d}"/></svg>`;
   };
 
-  R.dateTile = (iso, tz) => `<div class="date-tile"><div class="m">${R.fmt(iso, tz, { month: 'short' })}</div><div class="d">${R.fmt(iso, tz, { day: 'numeric' })}</div></div>`;
-
-  R.statusBadge = (b) => {
-    if (b.status === 'cancelled') return '<span class="badge gray">Cancelled</span>';
-    if (R.isLive(b)) return '<span class="badge hot"><span class="live-dot" style="width:7px;height:7px"></span> Live soon</span>';
-    if (b.status === 'completed') return b.attendance === 'absent' ? '<span class="badge warm">Missed</span>' : '<span class="badge">Completed</span>';
-    if (R.isPast(b)) return '<span class="badge warm">Awaiting report</span>';
-    return '<span class="badge ink">Upcoming</span>';
+  /** Area line chart (single series, accent). values: numbers, labels: x labels. */
+  let ch = 0;
+  R.areaChart = (values, labels, { max, suffix = '', w = 520, h = 210 } = {}) => {
+    if (!values.length) return '';
+    const id = `ch${++ch}`;
+    const L = 30, Rr = 18, T = 22, B = 28;
+    const top = max || Math.ceil(Math.max(...values) * 1.2) || 1;
+    const x = (i) => L + (values.length === 1 ? (w - L - Rr) / 2 : (i * (w - L - Rr)) / (values.length - 1));
+    const y = (v) => T + (1 - v / top) * (h - T - B);
+    const line = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const area = `${line} L${x(values.length - 1)},${h - B} L${x(0)},${h - B} Z`;
+    const ticks = [0, .25, .5, .75, 1].map((f) => (top >= 10 ? Math.round(top * f) : Math.round(top * f * 10) / 10));
+    const last = values.length - 1;
+    return `<svg class="chart-area" viewBox="0 0 ${w} ${h}" role="img" aria-label="Trend chart">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient></defs>
+      <g class="grid">${ticks.map((t) => `<line x1="${L}" x2="${w - Rr}" y1="${y(t)}" y2="${y(t)}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}</g>
+      ${labels.map((l, i) => `<text x="${x(i)}" y="${h - 8}" text-anchor="middle">${R.esc(l)}</text>`).join('')}
+      <path class="ar" d="${area}" fill="url(#${id})"/><path class="ln" d="${line}"/>
+      ${values.map((v, i) => `<circle class="${i === last ? 'last' : ''}" cx="${x(i)}" cy="${y(v)}" r="${i === last ? 6 : 4}"><title>${R.esc(labels[i])}: ${v}${suffix}</title></circle>`).join('')}
+      <g transform="translate(${Math.min(x(last), w - 40)} ${y(values[last]) - 16})"><rect x="-24" y="-16" width="48" height="22" rx="11" fill="#111"/><text x="0" y="-1" text-anchor="middle" style="fill:#fff;font-weight:800">${values[last]}${suffix}</text></g>
+    </svg>`;
   };
 
-  /** One class row for dashboards. perspective: 'learner' | 'teacher' | 'admin' */
+  R.donut = (pct, label = '') => {
+    const c = 2 * Math.PI * 54;
+    return `<div class="donut"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="bgc" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" style="--c:${c.toFixed(1)}"/></svg><div class="center"><b>${pct}%</b>${label ? `<div class="tiny muted">${label}</div>` : ''}</div></div>`;
+  };
+
+  R.hbars = (rows) => rows.map(([l, v, max]) => `<div class="hbar"><span>${R.esc(l)}</span><span class="tr"><i style="--w:${Math.round((v / max) * 100)}%"></i></span><b>${v}</b></div>`).join('');
+
+  /** 24-hour ribbon: India teacher hours vs the viewer's local time. */
+  R.tzRibbon = (tz) => {
+    const p = R.localParts(new Date(), 'Asia/Kolkata');
+    const nowH = p.hh;
+    const prime = (H) => (H >= 5 && H < 8) || (H >= 19 && H < 23);
+    const compact = (iso, z) => R.fTime(iso, z).replace(':00', '').replace(' AM', 'a').replace(' PM', 'p');
+    const cells = Array.from({ length: 24 }, (_, H) => {
+      const iso = R.zonedToUtc(p.y, p.m, p.d, H * 60, 'Asia/Kolkata').toISOString();
+      return { H, india: compact(iso, 'Asia/Kolkata'), you: compact(iso, tz) };
+    });
+    const row = (name, key) => `<div class="rowz"><span class="nm">${name}</span>${cells.map((c) => `<span class="hr24 ${prime(c.H) ? 'on' : ''} ${c.H === nowH ? 'now' : ''}" title="${c.india} India = ${c.you} your time">${c[key]}</span>`).join('')}</div>`;
+    return `${row('India', 'india')}${row('Your time', 'you')}
+      <div class="legend"><span><i></i>Teacher hours — mornings & evenings in India</span><span><i style="background:transparent;outline:1.5px solid #fff"></i>Now in India</span><span>Shown for ${R.esc(R.tzLabel(tz))}</span></div>`;
+  };
+
+  R.whenTile = (iso, tz) => `<div class="when"><div class="d">${R.fmt(iso, tz, { day: 'numeric' })}</div><div class="m">${R.fmt(iso, tz, { month: 'short' })}</div></div>`;
+
+  R.statusTag = (b) => {
+    if (b.status === 'cancelled') return '<span class="tag ghost">Cancelled</span>';
+    if (R.isLive(b)) return '<span class="tag tomato">Live soon</span>';
+    if (b.status === 'completed') return b.attendance === 'absent' ? '<span class="tag">Missed</span>' : '<span class="tag ghost">Done</span>';
+    if (R.isPast(b)) return '<span class="tag lime">Needs report</span>';
+    return '';
+  };
+
   R.classRow = (b, perspective) => {
     const me = R.me(); const tz = me.tz;
     const t = R.user(b.teacherId), s = R.user(b.learnerId), l = R.lang(b.language);
-    const other = perspective === 'teacher' ? `${e(R.displayLearner(s))} <span class="muted">· ${e(s.name)}</span>` : perspective === 'admin' ? `${e(R.displayLearner(s))} → ${e(t.name)}` : `with ${e(t.name)}`;
+    const who = perspective === 'teacher' ? R.displayLearner(s) : perspective === 'admin' ? `${R.displayLearner(s)} → ${t.name}` : t.name;
     const upcoming = b.status === 'scheduled' && !R.isPast(b);
-    const actions = [];
+    const acts = [];
     if (upcoming) {
-      actions.push(`<button class="btn xs ${R.isLive(b) ? 'hot' : 'ghost'}" data-action="join" data-id="${b.id}" ${R.isLive(b) ? '' : 'title="Join opens 15 minutes before class"'}>${I('video', 15)} ${R.isLive(b) ? 'Join now' : 'Meet link'}</button>`);
-      if (perspective !== 'admin') actions.push(`<button class="btn xs ghost" data-action="cancel" data-id="${b.id}">Cancel</button>`);
+      acts.push(`<button class="btn xs ${R.isLive(b) ? 'tomato' : ''}" data-action="join" data-id="${b.id}">${R.isLive(b) ? 'Join' : 'Link'}</button>`);
+      if (perspective !== 'admin') acts.push(`<button class="icon-btn" data-action="cancel" data-id="${b.id}" aria-label="Cancel class" title="Cancel">${I('x', 18)}</button>`);
     }
-    if (perspective === 'teacher' && R.isPast(b) && b.status !== 'cancelled' && !b.attendance) actions.push(`<button class="btn xs hot" data-action="complete" data-id="${b.id}">${I('clipboard', 15)} Mark & assess</button>`);
-    if (perspective === 'learner' && b.status === 'completed' && b.attendance !== 'absent') {
-      const reviewed = R.db.state.reviews.some((r) => r.bookingId === b.id);
-      actions.push(`<button class="btn xs ghost" data-action="review" data-id="${b.id}">${I(reviewed ? 'check' : 'starO', 15)} ${reviewed ? 'Reviewed' : 'Rate class'}</button>`);
-    }
-    return `<div class="li">
-      ${R.dateTile(b.start, tz)}
-      <div class="grow">
-        <div class="title">${b.kind === 'placement' ? 'Free placement class' : `${l.name} class`} <span class="muted" style="font-weight:500">${other}</span></div>
-        <div class="small muted row wrap" style="gap:10px;margin-top:2px"><span class="row" style="gap:4px">${I('clock', 14)} ${R.fmt(b.start, tz, { weekday: 'short' })} ${R.fTime(b.start, tz)} – ${R.fTime(b.end, tz)}</span><span class="chip dot" style="--c:${l.color};height:22px;font-size:.72rem">${l.name}</span>${R.statusBadge(b)}</div>
-        ${b.teacherNote && perspective !== 'admin' ? `<div class="tiny mt-1" style="color:var(--ink-2)">${I('pen', 12)} ${e(b.teacherNote)}</div>` : ''}
-      </div>
-      <div class="row wrap" style="gap:6px;justify-content:flex-end">${actions.join('')}</div>
-    </div>`;
+    if (perspective === 'teacher' && R.isPast(b) && b.status !== 'cancelled' && !b.attendance) acts.push(`<button class="btn xs solid" data-action="complete" data-id="${b.id}">Report</button>`);
+    if (perspective === 'learner' && b.status === 'completed' && b.attendance !== 'absent' && !R.db.state.reviews.some((r) => r.bookingId === b.id)) acts.push(`<button class="btn xs" data-action="review" data-id="${b.id}">Rate</button>`);
+    return `<div class="li">${R.whenTile(b.start, tz)}
+      <div class="grow"><div class="title">${e(who)}</div><div class="small muted">${R.fTime(b.start, tz)} · ${b.kind === 'placement' ? 'Free placement' : l.name}</div></div>
+      ${R.statusTag(b)}<div class="row" style="gap:6px">${acts.join('')}</div></div>`;
   };
 
-  R.emptyState = (icon, title, text, cta = '') => `<div class="empty"><div class="icon-tile lg">${I(icon, 26)}</div><div class="h4">${title}</div><p class="small" style="max-width:26rem;margin:6px auto 16px">${text}</p>${cta}</div>`;
+  R.emptyState = (title, text, cta = '') => `<div class="empty"><div class="h3">${title}</div><p class="muted small" style="max-width:24rem;margin:0 auto 20px">${text}</p>${cta}</div>`;
 
-  R.tzSelect = (current, attrs = '') => `<select class="select sm" ${attrs} aria-label="Time zone">${R.TIMEZONES.map(([z, l]) => `<option value="${z}" ${z === current ? 'selected' : ''}>${l} · ${R.tzAbbr(z)}</option>`).join('')}</select>`;
+  R.tzSelect = (current, attrs = '') => `<select class="select boxed" ${attrs} aria-label="Time zone">${R.TIMEZONES.map(([z, l]) => `<option value="${z}" ${z === current ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
 
-  // ---------- Line chart (SVG, with hover tooltip) ----------
-  R.SKILLS = [['reading', 'Reading', 'var(--sk-reading)'], ['writing', 'Writing', 'var(--sk-writing)'], ['listening', 'Listening', 'var(--sk-listening)'], ['speaking', 'Speaking', 'var(--sk-speaking)']];
-  R.skillChart = (history, tz) => {
-    if (history.length < 2) return '<p class="small muted">The progress chart appears after the second monthly assessment.</p>';
-    const W = 560, H = 220, L = 30, Rr = 70, T = 12, B = 28;
-    const x = (i) => L + (i * (W - L - Rr)) / (history.length - 1);
-    const y = (v) => T + (1 - v / 10) * (H - T - B);
-    const grid = [0, 2, 4, 6, 8, 10].map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
-    const xl = history.map((h, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${R.fmt(h.createdAt, tz, { month: 'short' })}</text>`).join('');
-    // direct labels at line ends, nudged apart to avoid collisions
-    const ends = R.SKILLS.map(([k, label, c]) => ({ k, label, c, v: history.at(-1)[k], yy: y(history.at(-1)[k]) })).sort((a, b) => a.yy - b.yy);
-    for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 13) ends[i].yy = ends[i - 1].yy + 13;
-    const series = R.SKILLS.map(([k, , c]) => {
-      const d = history.map((h, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(h[k]).toFixed(1)}`).join(' ');
-      return `<g class="series"><path class="draw" d="${d}" style="stroke:${c}"/>${history.map((h, i) => `<circle cx="${x(i)}" cy="${y(h[k])}" r="4" style="fill:${c}"/>`).join('')}</g>`;
-    }).join('');
-    const labels = ends.map((d) => `<text x="${W - Rr + 8}" y="${d.yy + 4}" style="fill:var(--ink-2);font-size:11px;font-weight:600">${d.label} ${d.v}</text>`).join('');
-    const hits = history.map((h, i) => `<rect x="${x(i) - 22}" y="${T}" width="44" height="${H - T - B}" fill="transparent" data-i="${i}"/>`).join('');
-    return `<div style="position:relative" class="chart-wrap" data-history='${e(JSON.stringify(history.map((h) => ({ d: R.fmt(h.createdAt, tz, { month: 'long', year: 'numeric' }), r: h.reading, w: h.writing, l: h.listening, s: h.speaking }))))}'>
-      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly skill scores out of 10">
-        <g class="grid axis">${grid}</g><g class="axis">${xl}</g>${series}${labels}<line class="xhair" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-opacity=".2" style="display:none"/>${hits}
-      </svg>
-      <div class="chart-tip"></div>
-      <div class="legend mt-1">${R.SKILLS.map(([, l, c]) => `<span><i style="--c:${c}"></i>${l}</span>`).join('')}</div>
-    </div>`;
+  // ---------- Sparkline (one ink line per skill — small multiples, no colour key needed) ----------
+  R.SKILLS = [['reading', 'Reading'], ['writing', 'Writing'], ['listening', 'Listening'], ['speaking', 'Speaking']];
+  R.spark = (history, key, tz) => {
+    if (history.length < 2) return '<span class="tiny muted">Trend after the 2nd report</span>';
+    const W = 320, H = 56, P = 8;
+    const x = (i) => P + (i * (W - 2 * P)) / (history.length - 1);
+    const y = (v) => P + (1 - v / 10) * (H - 2 * P - 12);
+    const d = history.map((h, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(h[key]).toFixed(1)}`).join(' ');
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="${key} trend">
+      <path d="${d}"/>${history.map((h, i) => `<circle class="${i === history.length - 1 ? 'last' : ''}" cx="${x(i)}" cy="${y(h[key])}" r="${i === history.length - 1 ? 4.5 : 2.5}"><title>${R.fmt(h.createdAt, tz, { month: 'long' })}: ${h[key]}/10</title></circle>`).join('')}
+      ${history.map((h, i) => `<text x="${x(i)}" y="${H}" text-anchor="${i === 0 ? 'start' : i === history.length - 1 ? 'end' : 'middle'}">${R.fmt(h.createdAt, tz, { month: 'short' })}</text>`).join('')}
+    </svg>`;
   };
-  R.mountCharts = (root) => {
-    R.$$('.chart-wrap', root).forEach((w) => {
-      const data = JSON.parse(w.dataset.history); const tip = R.$('.chart-tip', w); const xh = R.$('.xhair', w); const svg = R.$('svg', w);
-      R.$$('rect[data-i]', w).forEach((r) => {
-        r.addEventListener('mouseenter', () => {
-          const i = +r.dataset.i; const h = data[i]; const cx = +r.getAttribute('x') + 22;
-          xh.setAttribute('x1', cx); xh.setAttribute('x2', cx); xh.style.display = '';
-          tip.innerHTML = `<b>${h.d}</b><br>Reading ${h.r} · Writing ${h.w}<br>Listening ${h.l} · Speaking ${h.s}`;
-          const scale = svg.getBoundingClientRect().width / 560;
-          tip.style.left = `${Math.min(cx * scale + 12, svg.getBoundingClientRect().width - 170)}px`; tip.style.top = '10px'; tip.classList.add('show');
-        });
-        r.addEventListener('mouseleave', () => { tip.classList.remove('show'); xh.style.display = 'none'; });
-      });
-    });
-  };
+  R.mountCharts = () => {};
 
   // ---------- Simulated Google Calendar invite email ----------
   R.emailView = (m) => {
-    const me = R.user(m.toUserId);
-    const tz = me.tz;
+    const me = R.user(m.toUserId); const tz = me.tz;
     const head = (from, fromName) => `<div class="ghead"><h3 class="gsubj">${e(m.subject)}</h3>
-      <div class="gfrom"><div class="avatar sm" style="--a:#1a73e8"><span>${fromName[0]}</span></div><div><b style="color:#202124">${fromName}</b> &lt;${from}&gt;<br>to ${e(me.email)} · ${R.fmt(m.createdAt, tz, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div></div></div>`;
+      <div class="gfrom"><div class="avatar sm" style="--a:#1a73e8;color:#fff;font-family:Roboto,Arial">${fromName[0]}</div><div><b style="color:#202124">${fromName}</b> &lt;${from}&gt;<br>to ${e(me.email)} · ${R.fmt(m.createdAt, tz, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div></div></div>`;
     if (m.kind === 'invite' || m.kind === 'cancel') {
       const b = R.db.state.bookings.find((x) => x.id === m.bookingId);
       if (!b) return '<p>Class not found.</p>';
       const t = R.user(b.teacherId), s = R.user(b.learnerId), l = R.lang(b.language);
       const cancelled = m.kind === 'cancel';
-      const organizer = t.teacher.calendar || 'classes@rootora.academy';
       return `<div class="gmail">${head('calendar-notification@google.com', 'Google Calendar')}
-        <div class="gbody">
-          <div class="ginvite"><div class="gbar" style="${cancelled ? 'background:#d93025' : ''}"></div><div class="gin">
-            ${cancelled ? '<div style="color:#d93025;font-size:.85rem;margin-bottom:6px">This event has been cancelled.</div>' : ''}
-            <h4 class="gtitle">Rootora · ${b.kind === 'placement' ? 'Free placement class' : `${l.name} class`} — ${e(t.name)}</h4>
-            <div class="grow">${I('clock', 18)}<div>${R.fDayLong(b.start, tz)}<br>${R.fTime(b.start, tz)} – ${R.fTime(b.end, tz)} (${R.tzAbbr(tz, b.start)} · ${e(R.tzLabel(tz))})</div></div>
-            ${cancelled ? '' : `<div class="grow">${I('meet', 20)}<div><a class="gmeet" href="${R.meetUrl(b)}" data-action="join" data-id="${b.id}">${I('video', 18)} Join with Google Meet</a><br><span class="glink">meet.google.com/${b.meetCode}</span></div></div>`}
-            <div class="grow">${I('users', 18)}<div>${e(t.name)} · <span style="color:#70757a">Organizer</span><br>${e(s.name)}${s.learner?.childName ? ` <span style="color:#70757a">(for ${e(s.learner.childName)})</span>` : ''}<br><span style="color:#70757a">${organizer}</span></div></div>
-            ${b.notes ? `<div class="grow">${I('file', 18)}<div>${e(b.notes)}</div></div>` : ''}
-            <div class="grow">${I('calendar', 18)}<div>${e(me.name)}${me.id === b.teacherId ? ' · Rootora Teachers' : ''}</div></div>
-            ${cancelled ? '' : `<div class="grsvp">Going? <button class="on">Yes</button><button>No</button><button>Maybe</button><span style="margin-left:auto">${I('download', 16)} invite.ics</span></div>`}
-          </div></div>
-        </div>
-        <div class="gfoot">Invitation from Google Calendar. You are receiving this email because you are an attendee on the event. <br><b>Demo note:</b> in the live app Google creates this Meet room and sends this email automatically when a class is booked.</div>
-      </div>`;
+        <div class="gbody"><div class="ginvite"><div class="gbar" style="${cancelled ? 'background:#d93025' : ''}"></div><div class="gin">
+          ${cancelled ? '<div style="color:#d93025;font-size:.85rem;margin-bottom:6px">This event has been cancelled.</div>' : ''}
+          <h4 class="gtitle">Rootora · ${b.kind === 'placement' ? 'Free placement class' : `${l.name} class`} — ${e(t.name)}</h4>
+          <div class="grow">${I('clock', 18)}<div>${R.fDayLong(b.start, tz)}<br>${R.fTime(b.start, tz)} – ${R.fTime(b.end, tz)} (${R.tzAbbr(tz, b.start)})</div></div>
+          ${cancelled ? '' : `<div class="grow">${I('meet', 20)}<div><a class="gmeet" href="${R.meetUrl(b)}" data-action="join" data-id="${b.id}">${I('video', 18)} Join with Google Meet</a><br><span class="glink">meet.google.com/${b.meetCode}</span></div></div>`}
+          <div class="grow">${I('users', 18)}<div>${e(t.name)} · <span style="color:#70757a">Organizer</span><br>${e(s.name)}${s.learner?.childName ? ` <span style="color:#70757a">(for ${e(s.learner.childName)})</span>` : ''}</div></div>
+          ${b.notes ? `<div class="grow">${I('file', 18)}<div>${e(b.notes)}</div></div>` : ''}
+          ${cancelled ? '' : `<div class="grsvp">Going? <button class="on">Yes</button><button>No</button><button>Maybe</button></div>`}
+        </div></div></div>
+        <div class="gfoot">Invitation from Google Calendar. <b>Demo:</b> in the live app Google creates this Meet room and sends this email automatically.</div></div>`;
     }
     if (m.kind === 'welcome') {
-      return `<div class="gmail">${head('hello@rootora.academy', 'Rootora Academy')}<div class="gbody" style="background:var(--ivory)">
-        <div class="card" style="text-align:center;padding:36px"><div style="display:grid;place-items:center">${R.brandMark(52)}</div>
-        <h2 class="h3 mt-2">Namaste, ${e(me.name.split(' ')[0])} 👋</h2>
-        <p class="muted" style="max-width:28rem;margin:10px auto 20px">${me.role === 'teacher' ? 'Thank you for joining Rootora. Complete your profile, set your weekly availability and connect Google Calendar so every class gets a Google Meet link automatically.' : 'Your account is ready. Pick a language, meet our teachers and book a class at a time that suits your family — every time is shown in your own time zone.'}</p>
-        <a class="btn" href="${me.role === 'teacher' ? '#/teach' : '#/teachers'}">${me.role === 'teacher' ? 'Set up my profile' : 'Find a teacher'} ${I('arrow', 18, 'i-arrow')}</a></div></div></div>`;
+      return `<div class="gmail">${head('hello@rootora.academy', 'Rootora Academy')}<div class="gbody" style="background:var(--lav);text-align:center;padding:48px 28px">
+        <div style="display:grid;place-items:center">${R.brandMark(44)}</div><h2 class="h2 mt-2">Welcome, ${e(me.name.split(' ')[0])}.</h2>
+        <p style="max-width:26rem;margin:14px auto 24px">${me.role === 'teacher' ? 'Set your weekly hours and connect Google Calendar — families can then book you.' : 'Pick a teacher, choose a time in your time zone, and your first class is booked.'}</p>
+        <a class="btn solid" href="${me.role === 'teacher' ? '#/teach' : '#/teachers'}">${me.role === 'teacher' ? 'Set up profile' : 'Find a teacher'}</a></div></div>`;
     }
     return `<div class="gmail">${head('website@rootora.academy', 'Rootora Website')}<div class="gbody"><p style="white-space:pre-wrap">${e(m.body || '')}</p></div></div>`;
   };

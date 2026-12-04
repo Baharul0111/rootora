@@ -39,6 +39,7 @@
     const view = (R.pages[page] || R.pages.notFound)({ ...params, query });
     const render = () => {
       const dash = Boolean(view.dash);
+      document.body.dataset.theme = view.theme || '';
       app().innerHTML = `${R.navHtml(path)}<main id="main" class="${dash ? '' : 'page'}">${view.html}</main>${dash || view.bare ? '' : R.footerHtml()}${R.demoBarHtml()}`;
       const main = document.getElementById('main');
       view.mount?.(main);
@@ -93,35 +94,32 @@
       const me = R.me(); const tz = me?.tz || R.myTz(); const t = R.user(b.teacherId);
       const live = R.isLive(b);
       const mins = Math.round((Date.parse(b.start) - Date.now()) / 60000);
-      R.modal(`<div class="center">
-        <div style="display:grid;place-items:center">${I('meet', 54)}</div>
-        <h2 class="h3 mt-2">${live ? (mins > 0 ? `Class starts in ${R.plural(mins, 'minute')}` : 'Your class is live') : 'Google Meet link'}</h2>
-        <p class="small muted">${R.lang(b.language).name} with ${e(t.name)} · ${R.fDayLong(b.start, tz)}, ${R.fTime(b.start, tz)}</p>
-        <div class="card ivory row between mt-2" style="text-align:left"><span class="small"><b>meet.google.com/${b.meetCode}</b></span><button class="btn xs ghost" data-action="copy" data-text="${R.meetUrl(b)}">${I('link', 14)} Copy</button></div>
-        ${live ? '' : `<p class="tiny muted mt-2">The Join button turns on 15 minutes before class.</p>`}
-        <a class="btn ${live ? 'hot' : ''} block lg mt-3" href="https://meet.google.com/new" target="_blank" rel="noopener">${I('video', 18)} ${live ? 'Join Google Meet' : 'Open Google Meet'}</a>
-        <p class="tiny muted mt-2">Demo note: this meeting code is simulated, so the button opens a fresh Google Meet. In the live app both teacher and family join the same room created by Google Calendar.</p></div>`);
+      R.modal(`<div class="center"><div style="display:grid;place-items:center">${I('meet', 56)}</div>
+        <h2 class="h2 mt-3">${live ? (mins > 0 ? `Starts in <em>${mins} min.</em>` : 'Class is <em>live.</em>') : 'Google <em>Meet.</em>'}</h2>
+        <p class="muted mt-2">${R.lang(b.language).name} with ${e(t.name)} · ${R.fDay(b.start, tz)}, ${R.fTime(b.start, tz)}</p>
+        <button class="label mt-3" data-action="copy" data-text="${R.meetUrl(b)}" style="text-decoration:underline">meet.google.com/${b.meetCode}</button>
+        <a class="btn ${live ? 'tomato' : 'solid'} block mt-4" href="https://meet.google.com/new" target="_blank" rel="noopener">${live ? 'Join now' : 'Open Google Meet'} ${I('chevR', 14)}</a>
+        <p class="tiny muted mt-3">Demo: the code is simulated, so this opens a new Meet. In the live app teacher and family share one room.</p></div>`);
     },
     cancel(el) {
       const b = findBooking(el.dataset.id); if (!b) return; const me = R.me();
-      R.modal(`<span class="eyebrow">Cancel class</span><h2 class="h3 mt-1">Cancel ${R.fDay(b.start, me.tz)} at ${R.fTime(b.start, me.tz)}?</h2>
-        <p class="small muted">Both calendars are updated and a cancellation email goes to ${me.role === 'teacher' ? 'the family' : 'the teacher'}.</p>
-        <form id="xf" class="stack mt-2"><div class="field"><label>Reason (optional)</label><select class="select" name="reason"><option>Schedule conflict</option><option>Child is unwell</option><option>Travelling</option><option>Other</option></select></div>
-        <div class="row"><button class="btn ghost" type="button" data-close>Keep class</button><button class="btn hot" type="submit">Cancel class</button></div></form>`, {
-        onMount: (m) => R.$('#xf', m).addEventListener('submit', (ev) => { ev.preventDefault(); R.api.cancel(b.id, R.formData(ev.target).reason); R.closeModal(); R.toast('Class cancelled — cancellation emails sent', 'check'); R.route(); }),
+      R.modal(`<div class="label">Cancel class</div><h2 class="h2 mt-2">${R.fDay(b.start, me.tz)}<br><em>${R.fTime(b.start, me.tz)}</em></h2>
+        <p class="muted mt-2">Both calendars update and a cancellation email is sent.</p>
+        <form id="xf" class="stack mt-3"><div class="field"><label>Reason</label><select class="select" name="reason"><option>Schedule conflict</option><option>Unwell</option><option>Travelling</option><option>Other</option></select></div>
+        <div class="row mt-2"><button class="btn" type="button" data-close>Keep</button><button class="btn tomato" type="submit">Cancel class</button></div></form>`, {
+        onMount: (m) => R.$('#xf', m).addEventListener('submit', (ev) => { ev.preventDefault(); R.api.cancel(b.id, R.formData(ev.target).reason); R.closeModal(); R.toast('Class cancelled', 'check'); R.route(); }),
       });
     },
     review(el) {
       const b = findBooking(el.dataset.id); if (!b) return; const t = R.user(b.teacherId);
-      const prev = R.db.state.reviews.find((r) => r.bookingId === b.id);
-      R.modal(`<div class="center">${R.avatar(t, 'lg')}<h2 class="h3 mt-2" style="margin-top:12px">How was class with ${e(t.name.split(' ')[0])}?</h2>
-        <div class="row mt-2" id="stars" style="justify-content:center;gap:6px">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-label="${n} stars" style="color:var(--marigold);transition:transform .2s">${I(n <= (prev?.rating || 5) ? 'star' : 'starO', 34)}</button>`).join('')}</div></div>
-        <form id="rvf" class="stack mt-3"><textarea class="textarea" name="comment" placeholder="What did your child enjoy? (shown on the teacher’s profile)">${e(prev?.comment || '')}</textarea><button class="btn block" type="submit">Submit review</button></form>`, {
+      R.modal(`<div class="center">${R.avatar(t, 'lg')}<h2 class="h2 mt-3">How was <em>${e(t.name.split(' ')[0])}?</em></h2>
+        <div class="row mt-3" id="stars" style="justify-content:center;gap:4px">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-label="${n} stars">${I('star', 36)}</button>`).join('')}</div></div>
+        <form id="rvf" class="stack mt-3"><input class="input" name="comment" placeholder="One line for other parents (optional)"><button class="btn solid block" type="submit">Submit</button></form>`, {
         onMount: (m) => {
-          let rating = prev?.rating || 5;
-          const paint = () => R.$$('[data-n]', m).forEach((s) => { s.innerHTML = I(+s.dataset.n <= rating ? 'star' : 'starO', 34); });
-          R.$$('[data-n]', m).forEach((s) => s.addEventListener('click', () => { rating = +s.dataset.n; paint(); s.animate?.([{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 250); }));
-          R.$('#rvf', m).addEventListener('submit', (ev) => { ev.preventDefault(); R.api.review(b.id, rating, R.formData(ev.target).comment); R.closeModal(); R.toast('Thank you! Your review helps other families.', 'heart'); R.route(); });
+          let rating = 5;
+          const paint = () => R.$$('[data-n]', m).forEach((s) => { s.innerHTML = I(+s.dataset.n <= rating ? 'star' : 'starO', 36); });
+          R.$$('[data-n]', m).forEach((s) => s.addEventListener('click', () => { rating = +s.dataset.n; paint(); }));
+          R.$('#rvf', m).addEventListener('submit', (ev) => { ev.preventDefault(); R.api.review(b.id, rating, R.formData(ev.target).comment); R.closeModal(); R.toast('Thank you!', 'heart'); R.route(); });
         },
       });
     },

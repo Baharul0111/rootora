@@ -59,7 +59,7 @@ The site uses `#/` links (for example `.../#/teachers`), so every page works on 
 
 ## 3. How to present the demo
 
-Use the dark **"Demo"** button in the **bottom-right corner** on any page to switch views instantly:
+Use the black **"Demo"** button in the **bottom-right corner** on any page to switch views instantly:
 
 | View | Who | What to show |
 |---|---|---|
@@ -102,20 +102,39 @@ Use the dark **"Demo"** button in the **bottom-right corner** on any page to swi
 - The system creates a Google Meet link for both people and emails a Google-Calendar-style invite to the learner and the teacher.
 - The free 30-minute placement class can be used once per learner. A class can be cancelled (both people get a cancellation email) and rated after it ends.
 
-**Parent dashboard:** next class with countdown and Join button · attendance · monthly 4-skill progress chart · teacher notes · community events with RSVP · learning materials · fees and invoices (simulated payment) · Heritage Certificate progress and preview · inbox · settings.
+**Parent dashboard:** Home (next class with live countdown and Join button, 3 key numbers) · Classes (upcoming, past, teacher materials) · Progress (monthly reading / writing / listening / speaking with trend lines, teacher note, Heritage Certificate progress and preview) · Community (festival and Meet Your Roots events with RSVP) · Fees (plan, this month, test checkout) · Inbox · Settings.
 
-**Teacher dashboard:** setup checklist · upcoming classes · *Needs your report* (attendance + 4-skill scores + note for the parent) · drag-to-paint weekly availability (US family hours are highlighted) · students · materials · earnings · public profile editor with live preview · Google Calendar connection.
+**Teacher dashboard:** Home (setup steps, next class, earnings, rating, classes needing a report, weekly chart) · Schedule (attendance + 4-skill report form) · Weekly hours (tap/drag grid, US family hours marked) · Students · Materials · Profile (Google Calendar connection + editor with live preview) · Inbox.
 
-**Admin dashboard:** academy KPIs · classes by language · approve or suspend teachers (one applicant is waiting) · families · all classes · email log · contact-form messages · integrations.
+**Admin dashboard:** Academy numbers · bookings per language · approve/suspend teachers · families · all classes · email log · contact messages.
 
-**Design**
-- Palette taken from the reference video: Warm Ivory `#F9EBD7`, Emerald `#046A38` and Vermilion `#E34222`, with a Marigold accent.
-  - Emerald signals trust and growth to parents.
-  - Vermilion is festive and Indian, and is used sparingly for buttons.
-  - Ivory is warm and calm.
-- Fonts: **Fraunces** for headings, **Plus Jakarta Sans** for the interface, and the **Tiro** fonts for Devanagari, Bengali and Assamese script.
-- Motion: animated hero and orbit lines, scroll reveals, count-ups, smooth page transitions, booking confetti. Animations switch off automatically for people who have "Reduce motion" turned on.
-- Fully responsive. On phones, the dashboards use a bottom tab bar.
+**Design (v4 — studio style)**
+- **Palette:** one palette everywhere, matched to the reference.
+  - Warm off-white `#F3F0EC`, ink black `#111` and signature orange `#FF5A1F`.
+  - Ember `#C2341B` and amber `#F29A2E` mark individual languages.
+- **Font:** **Archivo**, using its *expanded* (stretched) width.
+  - Ultra-bold wide caps for the hero ("SPEAK YOUR ROOTS.").
+  - Extra-bold wide section titles with one orange phrase.
+  - Wide small-caps labels with an orange dash.
+  - Tiro fonts for Devanagari and Bengali/Assamese script.
+- **Details that fill the space:**
+  - Thin flowing lines across sections and faint outlined section numbers (01–05).
+  - Dot grids and twinkling sparkles.
+  - A spinning "Free placement class" badge and floating glass info cards ("Live now", "Class booked").
+  - A scrolling outline-text band and hover shine on cards.
+- **Graphs:**
+  - Average-score area chart, attendance donut and skill bars (home page and parent dashboard).
+  - Parent rating breakdown.
+  - A 24-hour India ↔ your-time ribbon.
+  - Classes-per-week chart (teacher) and classes-per-month chart (admin).
+  - Charts draw themselves when they scroll into view.
+- **Artwork, all drawn in code:**
+  - A glossy black sphere with a native letter and orange ribbons.
+  - A glossy black ring.
+  - A parent and child walking towards the sun.
+  - Studio teacher cards and script-word language cards.
+- **Motion:** gentle and smooth everywhere. Animations switch off for people who have "Reduce motion" turned on.
+- Fully responsive. On phones, the dashboards use a floating bottom tab bar.
 
 ---
 
@@ -140,6 +159,9 @@ All people, reviews, numbers and teacher profiles are **sample data**. Replace t
 | Languages, features, levels, festivals, pricing, leadership | `js/data.js` (top of the file) |
 | Sample teachers, families, classes, events | `js/data.js` → `TEACHERS`, `LEARNERS`, `seed()` |
 | Colours, fonts, spacing | `css/app.css` → `:root` at the top |
+| Artwork (sphere, ring, family, cards) | `js/ui.js` → `R.heroArt`, `R.knot`, `R.familyArt`, `R.portraitArt`, `R.langArt` |
+| Charts & decorations | `js/ui.js` → `R.areaChart`, `R.donut`, `R.hbars`, `R.tzRibbon`, `R.spinBadge`, `R.band` |
+| Colours | `css/app.css` → `:root` at the top (`--accent` is the orange) |
 | Page layouts | `js/pages-public.js`, `js/pages-auth.js`, `js/pages-learner.js`, `js/pages-teacher.js` |
 
 After editing `js/data.js`, click **Reset demo data** (or clear the site's storage) so your browser loads the new sample data.

@@ -130,7 +130,7 @@ window.R = window.R || {};
   // ---------- Confetti ----------
   R.confetti = (n = 60) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#E34222', '#046A38', '#F2A93B', '#0E7C6B', '#F9EBD7'];
+    const colors = [getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#F4511E', '#111111', '#F3F0EC', '#FFB089', '#555555'];
     const cx = innerWidth / 2, cy = innerHeight / 2;
     for (let i = 0; i < n; i++) {
       const c = document.createElement('i');
