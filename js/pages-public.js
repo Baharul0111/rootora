@@ -86,6 +86,12 @@
         <div class="carousel" id="tcar">${teachers.map((t) => R.teacherCard(t)).join('')}</div>
       </div></section>
 
+    <section class="section" style="padding-top:20px">${R.curveBg('c')}${R.twinkle('right:8%;top:12%', 22)}
+      <div class="container">
+        ${head('Founders & leadership', 'Led by Educators Who <em>Care.</em>', `<a class="btn sm" href="#/leadership">Meet the leadership ${I('arrow', 16)}</a>`)}
+        <div class="grid g3">${R.LEADERS.map((p, i) => R.leaderCard(p, { d: i })).join('')}</div>
+      </div></section>
+
     <section class="section" style="padding-top:20px"><div class="container">
       <div class="tz" data-reveal>${R.glowStar()}
         <div class="row between wrap" style="gap:24px;position:relative"><div><div class="eyebrow" style="color:#fff">Global timetable</div><h2 class="h2 mt-2" style="color:#fff">Morning in India.<br><em>Evening for You.</em></h2></div>
@@ -115,11 +121,23 @@
   };
 
   // ======================================================================
-  R.pages.languages = () => ({
-    html: `${pageTitle('Languages', 'Three languages.<br><em>One home.</em>')}
-      <section class="section" style="padding-top:0"><div class="container"><div class="grid g3">${R.LANGUAGES.map((l, i) => R.langPanel(l, { d: i })).join('')}</div>
-      <p class="label muted mt-4" data-reveal>Coming soon — ${R.COMING_SOON.join(' · ')}</p></div></section>`,
-  });
+  R.pages.languages = () => {
+    const CULTURE = [
+      { code: 'as', region: 'Assam', items: [['Festival', 'Bihu — Rongali, Kongali & Bhogali'], ['Music', 'Borgeet and Bihu songs'], ['Dance', 'Sattriya and Bihu dance'], ['Craft', 'The gamosa and silk weaving']] },
+      { code: 'bn', region: 'Bengal', items: [['Festival', 'Durga Puja and Pohela Boishakh'], ['Music', 'Rabindra Sangeet'], ['Art', 'Alpana floor art'], ['Stories', 'Sukumar Ray rhymes and Tagore']] },
+      { code: 'hi', region: 'North India', items: [['Festival', 'Diwali, Holi and Eid'], ['Stories', 'Panchatantra and the Ramayana'], ['Dance', 'Kathak'], ['Music', 'Bhajans and folk songs']] },
+    ];
+    return { html: `${pageTitle('Regional languages & culture', 'Three Languages,<br><em>One Home.</em>', 'Each language comes with its own script, songs, stories and festivals — we teach all of it together.')}
+      <section class="section" style="padding-top:0"><div class="container"><div class="grid g3 stagger">${R.LANGUAGES.map((l, i) => R.langPanel(l, { d: i })).join('')}</div>
+      <p class="label muted mt-4" data-reveal>Coming soon — ${R.COMING_SOON.join(' · ')}</p></div></section>
+      <section class="section" style="padding-top:20px">${R.curveBg('b')}${R.ghost('Culture', 'right:-1%;top:0;font-size:clamp(5rem,11vw,10rem)')}
+        <div class="container">${head('Culture in every class', 'Language Lives in <em>Culture.</em>')}
+        <div class="grid g3">${CULTURE.map((c, i) => { const l = R.lang(c.code); return `<div class="culture" data-reveal style="--d:${i}"><span class="script ${l.fontClass}">${l.native}</span>
+          <div class="row"><span class="tag dot" style="--c:${R.langAccent(c.code)}">${l.name}</span><span class="label muted">${c.region}</span></div>
+          <div class="h3">${c.region} <em>heritage</em></div>
+          <ul>${c.items.map(([k, v]) => `<li><b>${k}</b><span class="muted">${v}</span></li>`).join('')}</ul>
+          <a class="link mt-1" href="#/languages/${c.code}">Explore ${l.name} ${I('arrowUR', 14)}</a></div>`; }).join('')}</div></div></section>` };
+  };
 
   R.pages.language = ({ code }) => {
     const l = R.lang(code);
@@ -164,7 +182,7 @@
         R.$('#tlist', root).innerHTML = list.length ? `<div class="grid g3">${list.map((t, i) => R.teacherCard(t, { d: i % 3 })).join('')}</div>` : R.emptyState('No teachers yet', 'Try another language.');
         R.reveal(root);
         const p = new URLSearchParams(); if (f.language) p.set('language', f.language); if (f.sort !== 'recommended') p.set('sort', f.sort); if (f.age) p.set('age', f.age);
-        history.replaceState(null, '', `#/teachers${p.toString() ? `?${p}` : ''}`);
+        history.replaceState(null, '', `${location.hash.split('?')[0] || '#/teachers'}${p.toString() ? `?${p}` : ''}`);
       };
       R.$$('[data-lang]', root).forEach((b) => b.addEventListener('click', () => { f.language = b.dataset.lang; R.$$('[data-lang]', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
       R.$('#fsort', root).addEventListener('change', (ev) => { f.sort = ev.target.value; render(); });
@@ -348,21 +366,136 @@
 
   // ======================================================================
   R.pages.about = () => {
-    const L = R.LEADERSHIP;
-    const html = `<section class="section" style="padding-top:56px"><div class="container about">
+    const html = `<section class="section" style="padding-top:56px">${R.ghost('About', 'right:-1%;top:10px;font-size:clamp(5rem,12vw,11rem)')}<div class="container about">
         <div data-reveal><div class="eyebrow">About Rootora</div><h1 class="h1 mt-2">Distance Cannot <em>Disconnect Heritage.</em></h1>
-          <p class="lead mt-3">Rootora is for families who moved across the world but want their children to keep the language of home.</p>
-          <div class="stat3"><div><b>3</b><span>Languages</span></div><div><b>4</b><span>Levels</span></div><div><b>6</b><span>Signature features</span></div></div></div>
+          <p class="lead mt-3">Rootora Academy teaches Hindi, Assamese and Bengali — together with Indian history, heritage and culture — to children growing up far from home.</p>
+          <div class="stat3"><div><b>3</b><span>Languages</span>${R.miniSpark([1, 1, 2, 2, 3, 3])}</div><div><b>4</b><span>Academic levels</span>${R.miniSpark([1, 2, 2, 3, 4, 4])}</div><div><b>6</b><span>Signature features</span>${R.miniSpark([2, 3, 4, 4, 5, 6])}</div></div></div>
         <div class="media" data-reveal style="--d:1">${R.familyArt()}<span class="pill-dark">Your Roots. Their Future.</span></div><div class="deco"><span style="color:var(--accent)">${I('sparkle', 40)}</span><span class="ln"></span></div>
       </div></section>
-      <section class="section"><div class="container">
-        ${head('Leadership', 'The people<br><em>behind Rootora.</em>')}
-        <div class="rows">
-          <div data-reveal><span class="n">01</span><span class="t">${L.founder.name}</span><span class="d"><b class="label">${L.founder.role}</b><br>${L.founder.text}</span></div>
-          <div data-reveal><span class="n">02</span><span class="t">${L.cofounder.name}</span><span class="d"><b class="label">${L.cofounder.role}</b><br>${L.cofounder.text}</span></div>
-          ${L.teams.map((t, i) => `<div data-reveal><span class="n">0${i + 3}</span><span class="t">${t.who}</span><span class="d"><b class="label">${t.name}</b><br>${t.text}</span></div>`).join('')}
-        </div></div></section>`;
+      <section class="section" style="padding-top:20px"><div class="container">
+        ${head('Explore Rootora', 'Who We Are, <em>in Four Pages.</em>')}
+        <div class="grid g4">${[['target', 'Our Vision & Mission', 'Why Rootora exists.', '#/vision'], ['users', 'Founders & Leadership', 'The people behind Rootora.', '#/leadership'], ['chart', 'Research & Academic Development', 'How we measure and improve.', '#/research'], ['cap', 'Our Faculty', 'Language and culture teachers.', '#/faculty']].map(([ic, t, d, h], i) =>
+          `<a class="panel" href="${h}" data-reveal style="--d:${i};display:flex;flex-direction:column;gap:12px;min-height:200px"><span class="circle-btn" style="background:var(--accent-soft);color:var(--accent)">${I(ic, 18)}</span><div class="h3">${t}</div><div class="small muted">${d}</div><span class="link" style="margin-top:auto">Open ${I('arrowUR', 14)}</span></a>`).join('')}</div>
+      </div></section>
+      <section class="section" style="padding-top:20px">${R.curveBg('a')}<div class="container">
+        ${head('Founders & leadership', 'The People <em>Behind Rootora.</em>', `<a class="btn sm" href="#/leadership">All profiles ${I('arrow', 16)}</a>`)}
+        <div class="grid g3">${R.LEADERS.map((p, i) => R.leaderCard(p, { d: i })).join('')}</div>
+      </div></section>
+      <section class="section" style="padding-top:20px"><div class="container">
+        ${head('Clear organisational authority', 'Who Leads <em>What.</em>')}
+        ${R.authorityTable()}
+      </div></section>`;
     return { html };
+  };
+
+  R.pages.vision = () => ({
+    html: `${pageTitle('Our vision & mission', 'Every Child Connected<br><em>to Their Roots.</em>')}
+      <section class="section" style="padding-top:0"><div class="container">
+        <div class="cta big" style="padding:56px 48px" data-reveal>${R.glowStar()}<div style="position:relative;max-width:52rem"><div class="eyebrow" style="color:#fff">Our vision</div>
+          <p class="mission-quote mt-3" style="color:#fff">A world where children of Indian heritage, wherever they grow up, can speak, read and feel at home in the <em>language and history of their family.</em></p></div></div>
+      </div></section>
+      <section class="section" style="padding-top:20px">${R.ghost('02', 'left:1%;top:0')}<div class="container split" style="align-items:start">
+        <div data-reveal><div class="eyebrow">Our mission</div><h2 class="h2 mt-2">Five Promises <em>We Keep.</em></h2><p class="muted mt-2" style="max-width:22rem">What every family can expect from Rootora.</p></div>
+        <div class="rows">${[['Teach the mother tongue', 'Reading, writing, speaking and listening — step by step.'], ['Share India’s history & heritage', 'Roots of India: history, geography and traditions as stories.'], ['Connect generations', 'Help children talk with grandparents in their own language.'], ['Measure and improve', 'Monthly assessments and research-based reviews.'], ['Build a global community', 'Children from many countries learning together.']]
+          .map(([t, d], i) => `<div data-reveal><span class="n">0${i + 1}</span><span class="t">${t}</span><span class="d">${d}</span></div>`).join('')}</div>
+      </div></section>
+      <section class="section" style="padding-top:20px"><div class="container">${head('Our values', 'What Guides <em>Every Class.</em>')}
+        <div class="grid g4">${[['heart', 'Warmth', 'Children learn when they feel safe and seen.'], ['target', 'Rigour', 'Clear levels, monthly scores, real progress.'], ['book', 'Heritage', 'Language taught with its stories and festivals.'], ['globe', 'Access', 'Live classes in every family’s time zone.']].map(([ic, t, d], i) =>
+          `<div class="panel" data-reveal style="--d:${i}"><span class="circle-btn">${I(ic, 18)}</span><div class="h3 mt-2">${t}</div><p class="small muted mb-0" style="margin:6px 0 0">${d}</p></div>`).join('')}</div></div></section>
+      ${R.band(['Distance cannot disconnect heritage', 'Your roots · Their future', 'Wherever they grow, let their roots stay'])}`,
+  });
+
+  R.pages.leadership = () => ({
+    html: `${pageTitle('Founders & institutional leadership', 'Led by Educators<br>Who <em>Care.</em>', 'A short summary of each leader — tap “Know more” for the full profile.')}
+      <section class="section" style="padding-top:0">${R.curveBg('b')}<div class="container"><div class="grid g3">${R.LEADERS.map((p, i) => R.leaderCard(p, { d: i })).join('')}</div></div></section>
+      <section class="section" style="padding-top:20px"><div class="container">${head('Clear organisational authority', 'Who Leads <em>What.</em>')}${R.authorityTable()}</div></section>
+      <section class="section" style="padding-top:20px"><div class="container">${head('Our teams', 'Behind Every <em>Class.</em>')}
+        <div class="grid g3">${R.FACULTY_TEAMS.map((t, i) => `<a class="panel" href="${t.href}" data-reveal style="--d:${i};display:flex;flex-direction:column;gap:10px"><span class="circle-btn">${I(t.icon, 18)}</span><div class="h3">${t.name}</div><div class="small" style="font-weight:700">${t.who}</div><div class="small muted">${t.text}</div></a>`).join('')}</div></div></section>`,
+  });
+
+  R.pages.leader = ({ id }) => {
+    const p = R.leader(id);
+    if (!p) return R.pages.notFound();
+    const parts = p.name.split(' ');
+    const others = R.LEADERS.filter((x) => x.id !== id);
+    return {
+      html: `<section class="section" style="padding-top:44px">${R.ghost(p.initials, 'right:1%;top:20px')}${R.twinkle('left:46%;top:16%', 20)}
+        <div class="container">
+          <a href="#/leadership" class="eyebrow">Founders & leadership</a>
+          <div class="about mt-3" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 40px">
+            <div data-reveal>
+              <span class="tag lav">${e(p.badge)}</span>
+              <h1 class="mega mt-3" style="font-size:clamp(2.8rem,5.6vw,5rem)">${e(parts.slice(0, -1).join(' '))}<br><em>${e(parts.at(-1))}.</em></h1>
+              <div class="h3 mt-2">${e(p.title)}</div>
+              <div class="leader-focus mt-2">${p.focus.map((f) => `<span>${e(f)}</span>`).join('')}</div>
+              <p class="lead mt-3">${e(p.summary)}</p>
+              <div class="stat3">${p.stats.map(([v, l]) => `<div><b>${e(v)}</b><span>${e(l)}</span></div>`).join('')}</div>
+            </div>
+            <div class="media" data-reveal style="--d:1;aspect-ratio:4/4.4">${R.personArt(p)}<span class="pill-dark">${e(p.title.split(' (')[0])}</span></div>
+            <div class="deco"><span style="color:var(--accent)">${I('sparkle', 36)}</span><span class="ln"></span></div>
+          </div>
+        </div></section>
+      <section class="section" style="padding-top:10px"><div class="container grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start">
+        <div data-reveal><div class="eyebrow">Profile</div><h2 class="h2 mt-2">About <em>${e(parts.slice(-2).join(' '))}.</em></h2><div class="bio mt-3">${p.bio.map((x) => `<p>${e(x)}</p>`).join('')}</div></div>
+        <div class="sticky" data-reveal style="--d:1">
+          <div class="panel"><div class="label muted">Key responsibilities</div><ul class="qlist mt-1">${p.responsibilities.map((r) => `<li>${I('check', 18)} ${e(r)}</li>`).join('')}</ul></div>
+          <div class="cta mt-2" style="padding:26px;display:block">${R.glowStar()}<div style="position:relative"><div class="label" style="color:rgba(255,255,255,.6)">Authority</div><div class="h3 mt-1" style="color:#fff">${e(p.authority)}</div></div></div>
+        </div>
+      </div></section>
+      <section class="section" style="padding-top:10px"><div class="container">${head('More leadership', 'Meet the <em>Team.</em>', `<a class="btn sm" href="#/leadership">All leaders ${I('arrow', 16)}</a>`)}
+        <div class="grid g2">${others.map((o, i) => R.leaderCard(o, { d: i })).join('')}</div></div></section>`,
+    };
+  };
+
+  R.pages.research = () => {
+    const niaz = R.leader('niaz-ahmed');
+    return {
+      html: `${pageTitle('Research & academic development', 'Measured Learning.<br><em>Better Teaching.</em>', 'Every learner is reviewed, every programme is evaluated, and every finding improves how we teach.')}
+        <section class="section" style="padding-top:0">${R.ghost('01', 'right:2%;top:0')}<div class="container process">
+          <div class="art" data-reveal>${R.knot({ cls: '' })}</div>
+          <div data-reveal style="--d:1"><div class="eyebrow">The review cycle</div><h2 class="h2 mt-2">Assess. Review.<br>Evaluate. <em>Improve.</em></h2></div>
+          <div class="plist" data-reveal style="--d:2">${[['Assess', 'Teachers score 4 skills every month.'], ['Review', 'Periodic student performance reviews.'], ['Evaluate', 'Research-based evaluation of outcomes.'], ['Improve', 'Recommendations for programmes and teaching.']].map(([t, d], i) =>
+            `<div class="pi"><span class="n">0${i + 1}</span><div><div class="h4">${t}</div><div class="small muted">${d}</div></div></div>`).join('')}</div>
+        </div></section>
+        <section class="section" style="padding-top:20px">${R.ghost('02', 'left:1%;top:0')}<div class="container split" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr)">
+          <div data-reveal><div class="eyebrow">What we track</div><h2 class="h2 mt-2">Progress, <em>Proven.</em></h2><p class="muted mt-2" style="max-width:22rem">Average learner score across a term, and which skills grew most.</p><p class="tiny muted mt-2">Sample data for the demo.</p></div>
+          <div class="showcase" data-reveal style="--d:1">
+            <div class="panel"><div class="label muted">All learners · average score</div><div class="h3 mt-1">Term progress</div><div class="mt-2">${R.areaChart([5.1, 5.4, 5.9, 6.3, 6.8, 7.2], ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], { max: 10 })}</div></div>
+            <div style="display:grid;gap:16px"><div class="panel row" style="gap:16px">${R.donut(87)}<div><div class="h4">Learners improved</div><div class="small muted">Score up since last review</div></div></div>
+              <div class="panel"><div class="h4" style="margin-bottom:6px">Average gain (points)</div>${R.hbars([['Reading', 1.6, 2], ['Writing', 1.3, 2], ['Listening', 1.1, 2], ['Speaking', 1.8, 2]])}</div></div>
+          </div></div></section>
+        <section class="section" style="padding-top:20px"><div class="container">${head('Research areas', 'Rooted in <em>Scholarship.</em>')}
+          <div class="grid g4">${[['compass', 'Indian history'], ['book', 'Political thought'], ['award', 'Heritage'], ['users', 'Society']].map(([ic, t], i) =>
+            `<div class="panel" data-reveal style="--d:${i}"><span class="circle-btn" style="background:var(--accent-soft);color:var(--accent)">${I(ic, 18)}</span><div class="h3 mt-2">${t}</div></div>`).join('')}</div></div></section>
+        <section class="section" style="padding-top:20px"><div class="container split">
+          <div data-reveal><div class="eyebrow">Led by</div><h2 class="h2 mt-2">Research <em>Leadership.</em></h2></div>
+          <div class="grid g2">${R.leaderCard(niaz)}<div class="panel" data-reveal style="--d:1"><div class="label muted">Evaluation in numbers</div>${[['4', 'skills reviewed for every learner'], ['12', 'assessments per learner each year'], ['1', 'research report per term']].map(([v, l]) => `<div style="padding:16px 0;border-bottom:1px solid var(--line-2)"><div class="serif" style="font-size:2.4rem">${v}</div><div class="small muted">${l}</div></div>`).join('')}</div></div>
+        </div></section>`,
+    };
+  };
+
+  R.pages.heritage = () => ({
+    html: `${pageTitle('Indian history & heritage', 'Roots of <em>India.</em>', 'History, geography, regional heritage and traditions — told as stories children remember.')}
+      <section class="section" style="padding-top:0"><div class="container">
+        <div class="eyebrow" data-reveal>A journey through time</div>
+        <div class="timeline mt-2" data-reveal>${R.HERITAGE_TIMELINE.map(([y, t, d]) => `<div class="tl"><div class="yr">${y}</div><div class="h4">${t}</div><div class="small muted">${d}</div></div>`).join('')}</div>
+      </div></section>
+      <section class="section" style="padding-top:20px">${R.curveBg('a')}${R.ghost('02', 'right:2%;top:0')}<div class="container split" style="align-items:start">
+        <div data-reveal><div class="eyebrow">What children learn</div><h2 class="h2 mt-2">Six Big <em>Themes.</em></h2><p class="muted mt-2" style="max-width:22rem">Age-appropriate, story-led and linked to the language they study.</p></div>
+        <div class="rows">${[['Ancient India', 'Cities, kingdoms and great ideas.'], ['Empires & kingdoms', 'Mauryas, Guptas, Mughals and the Ahoms.'], ['Freedom struggle', 'The road to 1947.'], ['Constitution & democracy', 'Why India celebrates 26 January.'], ['Geography of India', 'Rivers, regions, states and climates.'], ['Festivals & traditions', 'Bihu, Durga Puja, Eid, Diwali and more.']]
+          .map(([t, d], i) => `<div data-reveal><span class="n">0${i + 1}</span><span class="t">${t}</span><span class="d">${d}</span></div>`).join('')}</div>
+      </div></section>
+      <section class="section" style="padding-top:20px"><div class="container">${head('Meet Your Roots', 'Talks With Historians <em>& Authors.</em>', `<a class="btn sm" href="#/learn/community">Upcoming sessions ${I('arrow', 16)}</a>`)}
+        <div class="grid g3">${R.db.state.events.filter((x) => x.kind !== 'Community').slice(0, 3).map((ev, i) => `<div class="panel" data-reveal style="--d:${i}"><div class="row between"><span class="tag lav">${ev.kind}</span>${R.whenTile(ev.start, R.myTz())}</div><div class="h3 mt-2">${e(ev.title)}</div><div class="small muted mt-1">${e(ev.text)}</div></div>`).join('')}</div></div></section>`,
+  });
+
+  R.pages.faculty = (args) => {
+    const base = R.pages.teachers(args);
+    const teams = `<section class="section sm ph" style="padding-top:56px">${R.ghost('Faculty', 'right:-1%;top:28px;font-size:clamp(5rem,12vw,11rem)')}<div class="container">
+        <div data-reveal><div class="eyebrow">Our faculty</div><h1 class="h1 mt-2">Teachers Who Feel<br><em>Like Family.</em></h1><p class="lead mt-2">Interviewed, trained for children abroad and guided by our academic leadership.</p></div>
+        <div class="grid g3 mt-4">${R.FACULTY_TEAMS.map((t, i) => `<a class="panel" href="${t.href}" data-reveal style="--d:${i};display:flex;gap:16px;align-items:flex-start"><span class="circle-btn" style="flex:none">${I(t.icon, 18)}</span><div><div class="h4">${t.name}</div><div class="small muted">${t.who}</div></div></a>`).join('')}</div>
+      </div></section>`;
+    return { ...base, html: teams + base.html.replace(/^[\s\S]*?<\/section>/, '') };
   };
 
   // ======================================================================

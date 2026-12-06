@@ -141,7 +141,7 @@
           <div class="mega mt-3" style="font-size:3.6rem">${e(name)}</div>
           <p class="muted mt-2">has completed</p>
           <div class="h2"><em>${p.l.name} · Level ${p.level}</em></div>
-          <div class="row between mt-6 small" style="padding:0 12px"><div><b>Marufa Ahmed</b><div class="label muted">Co-Founder</div></div><span class="tag ${p.pct < 100 ? '' : 'lime'}">${p.pct < 100 ? 'Preview' : 'Issued'}</span><div><b>BM Mazumdar</b><div class="label muted">Academic Director</div></div></div></div>`, { wide: true });
+          <div class="row between mt-6 small" style="padding:0 12px"><div><b>Begum Marufa Mazumdar</b><div class="label muted">Chief Academic Director</div></div><span class="tag ${p.pct < 100 ? '' : 'lime'}">${p.pct < 100 ? 'Preview' : 'Issued'}</span><div><b>Dr. Niaz Ahmed</b><div class="label muted">Director, Research & Evaluation</div></div></div></div>`, { wide: true });
       }));
     }
 

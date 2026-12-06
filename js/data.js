@@ -79,16 +79,64 @@
     ],
   };
 
-  R.LEADERSHIP = {
-    founder: { name: 'Jabir Ahmed', role: 'Founder & CEO', text: 'Business strategy, global partnerships, marketing, operations and expansion' },
-    cofounder: { name: 'Marufa Ahmed', role: 'Co-Founder', text: 'Academic coordination, student experience, parent relations and quality management' },
-    teams: [
-      { name: 'Academic Director', who: 'BM Mazumdar', text: 'Teaching and curriculum leadership', icon: 'cap' },
-      { name: 'Assessment Board', who: 'PhD-qualified experts', text: 'Academic assessment and moderation', icon: 'clipboard' },
-      { name: 'Language Faculty', who: 'Hindi, Bengali & Assamese teachers', text: 'Live classes for every level', icon: 'message' },
-      { name: 'Culture Faculty', who: 'History & heritage', text: 'History, literature, heritage and storytelling', icon: 'book' },
-    ],
-  };
+  // Founders & institutional leadership (content supplied by the academy)
+  R.LEADERS = [
+    {
+      id: 'jabir-ahmed', name: 'Jabir Ahmed', initials: 'JA', accent: '#FF5A1F',
+      badge: 'Founder & Executive Leadership', title: 'Founder & Chief Executive Officer (CEO)',
+      focus: ['Institutional Strategy', 'Administration', 'Business Development'],
+      summary: 'Leads Rootora’s vision, strategy and growth — widening access to Indian history, heritage and regional learning.',
+      bio: [
+        'Jabir Ahmed is the Founder and Chief Executive Officer of ROOTORA ACADEMY. He leads the institution’s overall vision, strategic direction, organisational development and administrative operations.',
+        'He is responsible for institutional management, partnerships, outreach, marketing and expanding access to education focused on Indian history, heritage, regional knowledge and cultural learning.',
+      ],
+      responsibilities: ['Overall vision and strategic direction', 'Organisational development', 'Administrative operations and institutional management', 'Partnerships and outreach', 'Marketing and expanding access to heritage education'],
+      authority: 'Overall institutional and business leadership',
+      stats: [['CEO', 'Founder'], ['3', 'Languages launched'], ['Global', 'Families served']],
+    },
+    {
+      id: 'marufa-mazumdar', name: 'Begum Marufa Mazumdar', initials: 'MM', accent: '#C2341B',
+      badge: 'Co-Founder & Highest Academic Authority', title: 'Co-Founder & Chief Academic Director',
+      focus: ['5+ Years of Teaching Experience', 'Academic Leadership', 'Faculty Management'],
+      summary: 'Leads the academic framework and teaching standards — and matches every learner with the right teacher.',
+      bio: [
+        'Begum Marufa Mazumdar is the Co-Founder and Chief Academic Director of ROOTORA ACADEMY. With over five years of teaching experience, she leads the institution’s entire academic framework, educational methodology and teaching standards.',
+        'She oversees initial student instruction and assessment, evaluates individual learning requirements and allocates students to appropriate teachers. She also leads faculty recruitment and coordination, manages teacher responsibilities and monitors teaching quality across the academy.',
+      ],
+      responsibilities: ['Academic framework, methodology and teaching standards', 'Initial student instruction and assessment', 'Evaluating learning needs and allocating teachers', 'Faculty recruitment and coordination', 'Managing teacher responsibilities and teaching quality'],
+      authority: 'Highest academic authority; faculty and teaching management',
+      stats: [['5+', 'Years teaching'], ['4', 'Academic levels'], ['100%', 'Learners placed']],
+    },
+    {
+      id: 'niaz-ahmed', name: 'Dr. Niaz Ahmed', initials: 'NA', accent: '#F29A2E',
+      badge: 'Research & Evaluation', title: 'Director – Research & Academic Evaluation',
+      focus: ['Ph.D. in Political Science', '10+ Years of Research & Educational Experience'],
+      summary: 'Guides research-based evaluation of student progress and recommends improvements to programmes and teaching.',
+      bio: [
+        'Dr. Niaz Ahmed serves as Director – Research & Academic Evaluation at ROOTORA ACADEMY. Bringing over ten years of experience in research and education, he contributes to the institution’s academic development through periodic student performance reviews, research-based evaluations and recommendations for improvement.',
+        'His responsibilities include reviewing learning outcomes, assessing academic progress, supporting research initiatives relating to Indian history, political thought, heritage and society, and recommending improvements to educational programmes and teaching methodologies.',
+      ],
+      responsibilities: ['Periodic student performance reviews', 'Research-based evaluations', 'Reviewing learning outcomes and academic progress', 'Research on Indian history, political thought, heritage and society', 'Recommending improvements to programmes and teaching methods'],
+      authority: 'Research, student reviews and academic improvement',
+      stats: [['Ph.D.', 'Political Science'], ['10+', 'Years experience'], ['4', 'Skills reviewed']],
+    },
+  ];
+  R.leader = (id) => R.LEADERS.find((l) => l.id === id);
+  R.FACULTY_TEAMS = [
+    { name: 'Language Faculty', who: 'Hindi, Bengali & Assamese teachers', text: 'Live classes for every level.', icon: 'message', href: '#/teachers' },
+    { name: 'Culture Faculty', who: 'History, literature & heritage', text: 'Storytelling, festivals and Roots of India.', icon: 'book', href: '#/heritage' },
+    { name: 'Research & Evaluation', who: 'Led by Dr. Niaz Ahmed', text: 'Reviews, evaluation and improvement.', icon: 'chart', href: '#/research' },
+  ];
+
+  R.HERITAGE_TIMELINE = [
+    ['c. 2600–1900 BCE', 'Indus Valley Civilisation', 'Planned cities such as Harappa and Mohenjo-daro.'],
+    ['c. 322–185 BCE', 'Maurya Empire', 'Emperor Ashoka and his edicts carved in stone.'],
+    ['c. 320–550 CE', 'Gupta period', 'A classical age of art, mathematics and astronomy.'],
+    ['1228–1826', 'Ahom kingdom', 'Ruled Assam for almost six hundred years.'],
+    ['19th century', 'Bengal Renaissance', 'Reformers, writers and Rabindranath Tagore.'],
+    ['1947', 'Independence', 'India becomes free on 15 August.'],
+    ['1950', 'Republic Day', 'The Constitution comes into force on 26 January.'],
+  ];
 
   // ---------- Seed people ----------
   const TEACHERS = [

@@ -15,6 +15,7 @@
     [/^\/$/, 'home'], [/^\/languages$/, 'languages'], [/^\/languages\/(?<code>[a-z]+)$/, 'language'],
     [/^\/teachers$/, 'teachers'], [/^\/teachers\/(?<id>[\w-]+)$/, 'teacher'], [/^\/programs$/, 'programs'],
     [/^\/timetable$/, 'timetable'], [/^\/pricing$/, 'pricing'], [/^\/about$/, 'about'], [/^\/contact$/, 'contact'],
+    [/^\/vision$/, 'vision'], [/^\/leadership$/, 'leadership'], [/^\/leadership\/(?<id>[\w-]+)$/, 'leader'], [/^\/research$/, 'research'], [/^\/heritage$/, 'heritage'], [/^\/faculty$/, 'faculty'],
     [/^\/signin$/, 'signin'], [/^\/register$/, 'register'],
     [/^\/learn(?:\/(?<sub>[\w-]+))?$/, 'learn', 'learner'], [/^\/teach(?:\/(?<sub>[\w-]+))?$/, 'teach', 'teacher'], [/^\/admin(?:\/(?<sub>[\w-]+))?$/, 'admin', 'admin'],
   ];

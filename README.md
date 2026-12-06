@@ -3,8 +3,6 @@
 **Your Roots. Their Future.**
 Live Hindi, Assamese and Bengali classes for children of Indian families in the US.
 
-[Open the live demo](https://baharul0111.github.io/rootora/)
-
 This is a **clickable demo** of the full product: a public website plus a **parent/learner dashboard**, a **teacher dashboard** and an **admin dashboard**. It has no server and no real database. Everything runs in the browser using sample data, and any changes you make in the demo (bookings, reviews, profile edits) are saved in your browser's local storage.
 
 - No installation and no build step. It's plain HTML, CSS and JavaScript.
@@ -85,6 +83,34 @@ Use the black **"Demo"** button in the **bottom-right corner** on any page to sw
 (The data also refreshes by itself after 3 days, so the demo never looks out of date.)
 
 ---
+
+## What's new in v5
+
+- **New navigation:** Home · About ▾ · Learn ▾ · Our Faculty · Pricing · Contact.
+  - **About** menu: About Rootora · Our Vision & Mission · Founders & Leadership · Research & Academic Development.
+  - **Learn** menu: Our Academic Programmes · Regional Languages & Culture · Indian History & Heritage · Global Timetable.
+  - On phones, the same items appear in the full-screen menu.
+- **Founders & Leadership** (`#/leadership`):
+  - Each leader has a summary card: badge, name, title, focus areas, a two-line summary and a **Know more** button.
+  - **Know more** opens a full profile page (`#/leadership/jabir-ahmed`, `#/leadership/marufa-mazumdar`, `#/leadership/niaz-ahmed`). It has the full biography, key responsibilities, an authority panel and links to the other leaders.
+  - The home page and About page show the same summary cards.
+- **Clear organisational authority** table (Position → Authority) on About and Leadership.
+- **Our Vision & Mission:** vision statement, five mission promises, four values.
+- **Indian History & Heritage** ("Roots of India"): a history timeline (Indus Valley → Republic Day), six learning themes and Meet Your Roots sessions.
+- **Regional Languages & Culture:** the three language programmes plus the culture of Assam, Bengal and North India.
+- **Research & Academic Development:**
+  - The Assess → Review → Evaluate → Improve cycle.
+  - Progress charts, labelled as sample data.
+  - Research areas.
+  - The research leadership card.
+- **Our Faculty:** Language, Culture and Research teams, plus all teachers with filters.
+- Certificates are now signed by Begum Marufa Mazumdar (Chief Academic Director) and Dr. Niaz Ahmed (Director, Research & Academic Evaluation).
+
+**Please check before publishing:**
+- Begum Marufa Mazumdar's biography was cut off in the screenshot after "monitors teaching". It currently ends "…monitors teaching quality across the academy."
+- Dr. Niaz Ahmed's badge reads "Research & Evaluation". Salary details are not shown on the public site.
+- The vision and mission wording is a draft.
+- Leadership content lives in `js/data.js` → `R.LEADERS`. Edit it there.
 
 ## 4. What's included (mapped to the brief)
 

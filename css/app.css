@@ -659,3 +659,60 @@ section, .hero { position: relative; }
 .tz .glow { position: absolute; left: auto; right: -60px; top: -80px; width: 340px; height: 340px; transform: none; opacity: .85; pointer-events: none; }
 .cta .glow { position: absolute; }
 @media (max-width: 760px) { .dots, .ghost-num, .vtext { display: none; } }
+
+/* ==========================================================================
+   v5 — dropdown nav, leadership, timeline, culture
+   ========================================================================== */
+.nav-links { align-items: center; }
+.dd { position: relative; }
+.dd > a { display: inline-flex; align-items: center; gap: 4px; }
+.dd > a .i { transition: transform .3s var(--ease); }
+.dd:hover > a .i, .dd:focus-within > a .i { transform: rotate(180deg); }
+.dd-pop { position: absolute; top: calc(100% + 14px); left: 50%; transform: translate(-50%, 8px); width: 330px; background: #fff; border-radius: 22px; padding: 10px; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: all .28s var(--ease); z-index: 60; }
+.dd-pop::before { content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+.dd:hover .dd-pop, .dd:focus-within .dd-pop { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.nav-links .dd-pop a.dd-i { display: block; padding: 12px 14px; border-radius: 14px; transition: background .2s; }
+.nav-links .dd-pop a.dd-i::after { display: none; }
+.dd-i:hover { background: var(--bg); }
+.dd-i b { display: block; font-size: .9rem; font-weight: 800; font-stretch: var(--fs-ui, 108%); letter-spacing: -.01em; color: var(--ink); }
+.dd-i span { font-size: .76rem; color: var(--muted); font-weight: 500; }
+.dd-i:hover b { color: var(--accent); }
+.drawer .dl.sm { font-size: 1.35rem; padding-left: 14px; }
+.drawer .dl-group { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-top: 18px; }
+
+/* Leadership cards */
+.leader { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; transition: transform .5s var(--ease), box-shadow .4s; position: relative; }
+.leader:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.leader-art { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.leader-art svg { width: 100%; height: 100%; transition: transform .8s var(--ease); }
+.leader:hover .leader-art svg { transform: scale(1.05); }
+.leader-art .pill-dark { position: absolute; left: 16px; bottom: 16px; }
+.leader-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.leader-body .btn { align-self: flex-start; margin-top: auto; }
+.leader-title { font-size: .9rem; font-weight: 700; color: var(--accent); }
+.leader-focus { display: flex; flex-wrap: wrap; gap: 6px; }
+.leader-focus span { font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg); color: var(--ink-2); }
+.leader-body p { margin: 0; }
+
+/* Leader detail */
+.bio p { font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); margin: 0 0 18px; max-width: 42rem; }
+.bio p:first-child { font-size: 1.22rem; color: var(--ink); font-weight: 500; }
+
+/* Heritage timeline */
+.timeline { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 18px; overflow-x: auto; padding: 46px 4px 20px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: linear-gradient(90deg, var(--accent), rgba(var(--glow), .15)); min-width: 100%; }
+.tl { position: relative; background: #fff; border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); scroll-snap-align: start; }
+.tl::before { content: ""; position: absolute; top: -31px; left: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px rgba(var(--glow), .4); }
+.tl .yr { font-size: .78rem; font-weight: 800; font-stretch: var(--fs-head, 115%); color: var(--accent); }
+.tl .h4 { margin: 6px 0 4px; font-size: 1.1rem; }
+
+/* Culture cards */
+.culture { border-radius: var(--r-lg); background: #fff; box-shadow: var(--shadow); padding: 26px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+.culture .script { position: absolute; right: -6px; top: -14px; font-size: 7rem; line-height: 1; opacity: .07; }
+.culture ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.culture li { display: flex; gap: 10px; align-items: baseline; font-size: .92rem; }
+.culture li b { min-width: 118px; font-weight: 800; }
+.mission-quote { font-size: clamp(1.8rem, 3.6vw, 3rem); font-weight: 800; font-stretch: var(--fs-head, 115%); letter-spacing: -.04em; line-height: 1.08; margin: 0; }
+.mission-quote em { font-style: normal; color: var(--accent); }
+.cta.big .glow { left: auto; right: -60px; top: -40px; transform: none; width: 320px; height: 320px; }
+.drawer .dl.sm { padding: 5px 0 5px 14px; line-height: 1.25; }
