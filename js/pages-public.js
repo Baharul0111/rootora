@@ -159,6 +159,11 @@
         <div data-reveal><div class="eyebrow">First words</div><h2 class="h2 mt-2">Where every child <em>starts.</em></h2></div>
         <div class="grid g3">${l.words.map(([w, tr, en], i) => `<div class="panel" data-reveal style="--d:${i}"><div class="${l.fontClass}" style="font-size:3.2rem;line-height:1.15;color:var(--accent)">${w}</div><div class="h4 mt-2">${tr}</div><div class="small muted">${en}</div></div>`).join('')}</div>
       </div></section>
+      <section class="section" style="padding-top:0"><div class="container">${head(`Taught in ${l.name}`, `History & Law <em>in ${l.name}.</em>`)}
+        <div class="grid g2">${R.SUBJECTS.map((sub, i) => `<div class="panel" data-reveal style="--d:${i}"><div class="row between"><span class="tag dot" style="--c:${R.langAccent(code)}">${sub.name}</span>${I(sub.icon, 22)}</div>
+          <div class="${l.fontClass} mt-2" style="font-size:2.4rem;line-height:1.2;color:var(--accent)">${sub.native[code]}</div>
+          <p class="small muted mt-1">${sub.text}</p>
+          <ul class="mt-2">${sub.topics.map(([t, d]) => `<li class="small" style="padding:8px 0;border-top:1px solid var(--line)"><b>${t}</b> <span class="muted">— ${d}</span></li>`).join('')}</ul></div>`).join('')}</div></div></section>
       <section class="section" style="padding-top:0"><div class="container">${head(`${l.name} teachers`, `${teachers.length} Teachers <em>Ready to Teach.</em>`)}
         <div class="grid g3">${teachers.map((t, i) => R.teacherCard(t, { d: i % 3 })).join('')}</div></div></section>`,
     };
@@ -305,6 +310,11 @@
     <section class="section bg-lav"><div class="container">
       ${head('Four levels', 'One certificate<br><em>every level.</em>')}
       <div class="grid g4">${R.LEVELS.map((lv, i) => `<div data-reveal style="--d:${i}"><div class="serif" style="font-size:6rem;line-height:1">${lv.n}</div><div class="h3 mt-2">${lv.name}</div><p class="small mt-1">${lv.text}</p></div>`).join('')}</div>
+    </div></section>
+    <section class="section"><div class="container">
+      ${head('In all three languages', 'Indian History<br><em>& Basic Law.</em>')}
+      <div class="grid g2">${R.SUBJECTS.map((sub, i) => `<div data-reveal style="--d:${i}"><div class="h3">${sub.name}</div><p class="small muted mt-1">${sub.text}</p>
+        ${R.LANGUAGES.map((l) => `<div class="row between" style="padding:16px 0;border-bottom:1px solid var(--line)"><span class="${l.fontClass}" style="font-size:1.5rem">${sub.native[l.code]}</span><a class="label muted" href="#/languages/${l.code}">${l.name}</a></div>`).join('')}</div>`).join('')}</div>
     </div></section>
     <section class="section"><div class="container grid g2" style="gap:64px;align-items:start">
       <div data-reveal><div class="eyebrow">Age groups</div>${R.AGE_GROUPS.map((a) => `<div class="row between" style="padding:22px 0;border-bottom:1px solid var(--line)"><span class="h3">${a.name}</span><span class="label muted">${a.ages}</span></div>`).join('')}</div>
@@ -475,7 +485,7 @@
   };
 
   R.pages.heritage = () => ({
-    html: `${pageTitle('Indian history & heritage', 'Roots of <em>India.</em>', 'History, geography, regional heritage and traditions — told as stories children remember.')}
+    html: `${pageTitle('Indian history & heritage', 'Roots of <em>India.</em>', 'History, geography, regional heritage and traditions — told as stories in Hindi, Assamese and Bengali.')}
       <section class="section" style="padding-top:0"><div class="container">
         <div class="eyebrow" data-reveal>A journey through time</div>
         <div class="timeline mt-2" data-reveal>${R.HERITAGE_TIMELINE.map(([y, t, d]) => `<div class="tl"><div class="yr">${y}</div><div class="h4">${t}</div><div class="small muted">${d}</div></div>`).join('')}</div>
@@ -484,6 +494,10 @@
         <div data-reveal><div class="eyebrow">What children learn</div><h2 class="h2 mt-2">Six Big <em>Themes.</em></h2><p class="muted mt-2" style="max-width:22rem">Age-appropriate, story-led and linked to the language they study.</p></div>
         <div class="rows">${[['Ancient India', 'Cities, kingdoms and great ideas.'], ['Empires & kingdoms', 'Mauryas, Guptas, Mughals and the Ahoms.'], ['Freedom struggle', 'The road to 1947.'], ['Constitution & democracy', 'Why India celebrates 26 January.'], ['Geography of India', 'Rivers, regions, states and climates.'], ['Festivals & traditions', 'Bihu, Durga Puja, Eid, Diwali and more.']]
           .map(([t, d], i) => `<div data-reveal><span class="n">0${i + 1}</span><span class="t">${t}</span><span class="d">${d}</span></div>`).join('')}</div>
+      </div></section>
+      <section class="section" style="padding-top:20px"><div class="container split" style="align-items:start">
+        ${(() => { const law = R.SUBJECTS.find((x) => x.key === 'law'); return `<div data-reveal><div class="eyebrow">Civics for children</div><h2 class="h2 mt-2">Indian <em>Basic Law.</em></h2><p class="muted mt-2" style="max-width:22rem">${law.text} Taught in Hindi, Assamese and Bengali.</p></div>
+        <div class="rows">${law.topics.map(([t, d], i) => `<div data-reveal><span class="n">0${i + 1}</span><span class="t">${t}</span><span class="d">${d}</span></div>`).join('')}</div>`; })()}
       </div></section>
       <section class="section" style="padding-top:20px"><div class="container">${head('Meet Your Roots', 'Talks With Historians <em>& Authors.</em>', `<a class="btn sm" href="#/learn/community">Upcoming sessions ${I('arrow', 16)}</a>`)}
         <div class="grid g3">${R.db.state.events.filter((x) => x.kind !== 'Community').slice(0, 3).map((ev, i) => `<div class="panel" data-reveal style="--d:${i}"><div class="row between"><span class="tag lav">${ev.kind}</span>${R.whenTile(ev.start, R.myTz())}</div><div class="h3 mt-2">${e(ev.title)}</div><div class="small muted mt-1">${e(ev.text)}</div></div>`).join('')}</div></div></section>`,

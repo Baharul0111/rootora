@@ -40,6 +40,22 @@
     { icon: 'award', title: 'Annual Heritage Certificate', text: 'A structured certificate after each academic level is completed.' },
   ];
 
+  // Subjects taught in every language (Hindi, Assamese, Bengali)
+  R.SUBJECTS = [
+    {
+      key: 'history', icon: 'compass', name: 'Indian History', tagline: 'Taught in your mother tongue',
+      native: { hi: 'भारतीय इतिहास', as: 'ভাৰতীয় ইতিহাস', bn: 'ভারতীয় ইতিহাস' },
+      text: 'From the Indus Valley to independence — India’s story told in the language of your family.',
+      topics: [['Ancient India', 'Indus Valley, the Vedic age and great early thinkers.'], ['Empires & kingdoms', 'Mauryas, Guptas, Cholas, Mughals and the Ahoms.'], ['Regional history', 'Assam, Bengal and North India through the ages.'], ['Freedom struggle', 'Gandhi, Netaji, Tagore and the road to 1947.'], ['Modern India', 'The Republic, its states and its people.']],
+    },
+    {
+      key: 'law', icon: 'clipboard', name: 'Indian Basic Law', tagline: 'Civics made simple',
+      native: { hi: 'भारतीय मूल कानून', as: 'ভাৰতীয় মৌলিক আইন', bn: 'ভারতীয় মৌলিক আইন' },
+      text: 'The Constitution, rights and duties — explained simply, so children understand how India works.',
+      topics: [['The Constitution', 'The Preamble and why India celebrates 26 January.'], ['Fundamental Rights', 'Equality, freedom, education and more.'], ['Fundamental Duties', 'What every citizen owes the nation.'], ['How India is governed', 'Parliament, courts, states and panchayats.'], ['Everyday law', 'Children’s rights, consumer rights and staying safe.']],
+    },
+  ];
+
   R.AGE_GROUPS = [
     { key: '5-7', name: 'Little Roots', ages: 'Ages 5–7', text: 'Sounds, letters, rhymes and picture stories.', icon: 'sprout' },
     { key: '8-11', name: 'Growing Roots', ages: 'Ages 8–11', text: 'Reading short texts, writing words, daily conversation.', icon: 'leaf' },
