@@ -4,7 +4,7 @@
   const e = R.esc, I = R.icon;
 
   const MENUS = {
-    learner: [['', 'Home'], ['classes', 'Classes'], ['progress', 'Progress'], ['community', 'Community'], ['fees', 'Fees'], ['inbox', 'Inbox'], ['profile', 'Settings']],
+    learner: [['', 'Home'], ['classes', 'Classes'], ['progress', 'Progress'], ['subjects', 'History & Law'], ['community', 'Community'], ['fees', 'Fees'], ['inbox', 'Inbox'], ['profile', 'Settings']],
     teacher: [['', 'Home'], ['schedule', 'Schedule'], ['availability', 'Availability'], ['students', 'Students'], ['materials', 'Materials'], ['profile', 'Profile'], ['inbox', 'Inbox']],
     admin: [['', 'Home'], ['teachers', 'Teachers'], ['families', 'Families'], ['bookings', 'Classes'], ['emails', 'Emails'], ['messages', 'Messages']],
   };
@@ -143,6 +143,22 @@
           <div class="h2"><em>${p.l.name} · Level ${p.level}</em></div>
           <div class="row between mt-6 small" style="padding:0 12px"><div><b>Begum Marufa Mazumdar</b><div class="label muted">Chief Academic Director</div></div><span class="tag ${p.pct < 100 ? '' : 'lime'}">${p.pct < 100 ? 'Preview' : 'Issued'}</span><div><b>Dr. Niaz Ahmed</b><div class="label muted">Director, Research & Evaluation</div></div></div></div>`, { wide: true });
       }));
+    }
+
+    if (view === 'subjects') {
+      title = 'History & <em>Basic Law.</em>';
+      subt = 'Indian History and Indian Basic Law — taught in Hindi, Assamese and Bengali.';
+      const mine = R.LANGUAGES.filter((l) => me.learner.languages.includes(l.code));
+      const langs = mine.length ? mine : R.LANGUAGES;
+      body = R.SUBJECTS.map((sub, si) => `<div class="panel${si ? ' mt-4' : ''}" data-reveal>
+          <div class="row between wrap"><div><div class="label muted">${e(sub.tagline)}</div><div class="h3 mt-1">${sub.name}</div></div>${I(sub.icon, 24)}</div>
+          <p class="muted mt-2">${sub.text}</p>
+          <div class="row wrap mt-2">${langs.map((l) => `<span class="tag dot" style="--c:${R.langAccent(l.code)}"><span class="${l.fontClass}">${sub.native[l.code]}</span> · ${l.name}</span>`).join('')}</div>
+          <div class="grid g2 mt-3" style="gap:32px;align-items:start">
+            <div><div class="eyebrow">Topics</div>${sub.topics.map(([t, d], i) => `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="h4">0${i + 1} · ${t}</div><div class="small muted mt-1">${d}</div></div>`).join('')}</div>
+            <div><div class="eyebrow">By level</div>${R.LEVELS.map((lv, i) => `<div class="row between" style="padding:14px 0;border-bottom:1px solid var(--line);gap:16px;align-items:start"><span class="h4">${lv.n} · ${lv.name}</span><span class="small muted" style="text-align:right">${sub.levels[i]}</span></div>`).join('')}</div>
+          </div></div>`).join('');
+      actions = `<a class="btn solid" href="#/heritage">Roots of India ${I('chevR', 14)}</a>`;
     }
 
     if (view === 'community') {

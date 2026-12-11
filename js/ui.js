@@ -216,6 +216,14 @@
     </a>`;
 
 
+  // Subject card (Indian History / Indian Basic Law) — same look as the language cards
+  R.subjectPanel = (sub, { d = 0, href = '#/heritage' } = {}) => `<a href="${href}" class="lang" style="--d:${d}" data-reveal>
+      <div class="body"><span class="ic">${I(sub.icon, 16)}</span>
+        <div class="t">${sub.name.replace('Indian ', 'Indian<br>')}</div><div class="s">${e(sub.tagline)} · Hindi, Assamese & Bengali</div></div>
+      <span class="circle-btn go">${I('arrowUR', 16)}</span>
+      <div class="art" style="display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:0 22px 22px">${R.LANGUAGES.map((l) => `<span class="${l.fontClass}" style="font-size:1.35rem;line-height:1.3;color:${R.langAccent(l.code)}">${sub.native[l.code]}</span>`).join('')}</div>
+    </a>`;
+
   // ---------- v4 decoration helpers ----------
   R.sparkle = (size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.4 6.6 1.6 10.6 12 12-10.4 1.4-11.6 5.4-12 12-.4-6.6-1.6-10.6-12-12C10.4 10.6 11.6 6.6 12 0z"/></svg>`;
   R.twinkle = (style, size = 22, ink = false) => `<span class="twinkle ${ink ? 'ink' : ''}" style="${style}" aria-hidden="true">${R.sparkle(size)}</span>`;

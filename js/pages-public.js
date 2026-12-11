@@ -62,6 +62,14 @@
         <div class="grid g3 stagger">${R.LANGUAGES.map((l, i) => R.langPanel(l, { d: i })).join('')}</div>
       </div></section>
 
+    <section class="section" style="padding-top:0">
+      <div class="container split">
+        <div data-reveal><div class="eyebrow">In every language</div><h2 class="h2 mt-2">History &<br><em>Basic Law.</em></h2>
+          <p class="muted mt-2" style="max-width:24rem">India’s story and its Constitution — taught in Hindi, Assamese and Bengali.</p>
+          <a class="btn sm mt-3" href="#/heritage">Explore Roots of India ${I('arrow', 16)}</a></div>
+        <div class="grid g2 stagger">${R.SUBJECTS.map((sub, i) => R.subjectPanel(sub, { d: i })).join('')}</div>
+      </div></section>
+
     <section class="section">${R.ghost('03', 'right:2%;top:10px')}${R.dots('left:3%;bottom:60px')}
       <div class="container split" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr)">
         <div data-reveal><div class="eyebrow">Parent dashboard</div><h2 class="h2 mt-2">Progress You Can <em>See.</em></h2>
