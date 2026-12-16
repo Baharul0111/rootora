@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://baharul0111.github.io/rootora/sitemap.xml

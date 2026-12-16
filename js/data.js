@@ -18,7 +18,7 @@
     {
       code: 'as', name: 'Assamese', native: 'অসমীয়া', script: 'Assamese', fontClass: 'as', greeting: 'নমস্কাৰ', greetingEn: 'Nomoskar',
       color: '#9C78DC', bg: '#CBB3E8', fg: '#141116', speakers: '15M+', tagline: 'Songs of the Brahmaputra',
-      description: 'The language of Bihu, borgeet and the gamosa. Learn to speak, read and write Assamese with teachers from Guwahati, Jorhat and beyond.',
+      description: 'The language of Bihu, borgeet and the gamosa. Learn to speak, read and write Assamese — from the very first letter.',
       letters: ['অ', 'আ', 'ক', 'খ', 'ৰ', 'ৱ', 'ম', 'স'], words: [['আই', 'aai', 'mother'], ['ঘৰ', 'ghor', 'home'], ['বন্ধু', 'bondhu', 'friend']],
     },
     {
@@ -100,46 +100,51 @@
   // Founders & institutional leadership (content supplied by the academy)
   R.LEADERS = [
     {
-      id: 'jabir-ahmed', name: 'Jabir Ahmed', initials: 'JA', accent: '#FF5A1F',
-      badge: 'Founder & Executive Leadership', title: 'Founder & Chief Executive Officer (CEO)',
-      focus: ['Institutional Strategy', 'Administration', 'Business Development'],
-      summary: 'Leads Rootora’s vision, strategy and growth — widening access to Indian history, heritage and regional learning.',
+      id: 'jabir-ahmed', name: 'Jabir Ahmed', initials: 'JA', accent: '#B9674B', group: 'founder',
+      badge: 'Founder', title: 'Founder & Chief Executive Officer (CEO)',
+      focus: ['Organisational Leadership', 'Operations & Admissions', 'Business Development'],
+      summary: 'Leads the whole organisation — from daily operations and class coordination to admissions, partnerships and growth.',
       bio: [
-        'Jabir Ahmed is the Founder and Chief Executive Officer of ROOTORA ACADEMY. He leads the institution’s overall vision, strategic direction, organisational development and administrative operations.',
-        'He is responsible for institutional management, partnerships, outreach, marketing and expanding access to education focused on Indian history, heritage, regional knowledge and cultural learning.',
+        'Jabir Ahmed is the Founder and Chief Executive Officer of ROOTORA ACADEMY. He oversees the entire organisation and manages its overall institutional operations.',
+        'His work spans everyday operations and class coordination, international student admissions and parent relations, teacher recruitment and administration, as well as business development, marketing, international partnerships and financial management.',
+        'He is responsible for the academy’s overall institutional development — building an organisation that helps children around the world stay connected to their Indian roots.',
       ],
-      responsibilities: ['Overall vision and strategic direction', 'Organisational development', 'Administrative operations and institutional management', 'Partnerships and outreach', 'Marketing and expanding access to heritage education'],
-      authority: 'Overall institutional and business leadership',
-      stats: [['CEO', 'Founder'], ['3', 'Languages launched'], ['Global', 'Families served']],
+      responsibilities: ['Overall business management', 'Organisational strategy', 'Academic operations coordination', 'Class management and coordination', 'International student admissions', 'Parent relations', 'Teacher recruitment and administration', 'Business development', 'Marketing and branding', 'International partnerships', 'Financial and administrative management', 'Overall institutional development'],
+      authority: 'Overall organisational, operational and business leadership',
+      stats: [['CEO', 'Founder'], ['12', 'Areas of responsibility'], ['Global', 'Families served']],
     },
     {
-      id: 'marufa-mazumdar', name: 'Begum Marufa Mazumdar', initials: 'MM', accent: '#C2341B',
-      badge: 'Co-Founder & Highest Academic Authority', title: 'Co-Founder & Chief Academic Director',
-      focus: ['5+ Years of Teaching Experience', 'Academic Leadership', 'Faculty Management'],
-      summary: 'Leads the academic framework and teaching standards — and matches every learner with the right teacher.',
+      id: 'marufa-mazumdar', name: 'Begum Marufa Mazumdar', initials: 'MM', accent: '#C5A15A', group: 'founder',
+      badge: 'Co-Founder', title: 'Co-Founder & Academic Director',
+      focus: ['M.A. in History', 'B.Ed.', '4+ Years as Faculty'],
+      summary: 'Leads the academic department — curriculum, language programmes, history and heritage education — and supervises the teaching faculty.',
       bio: [
-        'Begum Marufa Mazumdar is the Co-Founder and Chief Academic Director of ROOTORA ACADEMY. With over five years of teaching experience, she leads the institution’s entire academic framework, educational methodology and teaching standards.',
-        'She oversees initial student instruction and assessment, evaluates individual learning requirements and allocates students to appropriate teachers. She also leads faculty recruitment and coordination, manages teacher responsibilities and monitors teaching quality across the academy.',
+        'Begum Marufa Mazumdar is the Co-Founder and Academic Director of ROOTORA ACADEMY. She holds a Master of Arts (M.A.) in History and a Bachelor of Education (B.Ed.), and has more than four years of experience as a faculty member.',
+        'She leads the academic department: curriculum development, language programme planning, Indian history and heritage education, Assamese and Hindi language education and foundational Sanskrit.',
+        'She supervises the teaching faculty, guides lesson planning, coordinates student learning evaluation and is responsible for academic quality across the academy. The Academic Assessment & Review Team works under her coordination.',
       ],
-      responsibilities: ['Academic framework, methodology and teaching standards', 'Initial student instruction and assessment', 'Evaluating learning needs and allocating teachers', 'Faculty recruitment and coordination', 'Managing teacher responsibilities and teaching quality'],
-      authority: 'Highest academic authority; faculty and teaching management',
-      stats: [['5+', 'Years teaching'], ['4', 'Academic levels'], ['100%', 'Learners placed']],
+      responsibilities: ['Academic leadership', 'Curriculum development', 'Language programme planning', 'Indian history and heritage education', 'Assamese and Hindi language education', 'Foundational Sanskrit education', 'Teacher supervision', 'Lesson planning', 'Academic quality control', 'Student learning evaluation coordination'],
+      authority: 'Head of the academic department and teaching faculty',
+      stats: [['M.A.', 'History'], ['B.Ed.', 'Education'], ['4+', 'Years as faculty']],
     },
+  ];
+  // Academic Assessment & Review Team (PhD-qualified experts, coordinated by the Academic Director)
+  R.EXPERTS = [
     {
-      id: 'niaz-ahmed', name: 'Dr. Niaz Ahmed', initials: 'NA', accent: '#F29A2E',
-      badge: 'Research & Evaluation', title: 'Director – Research & Academic Evaluation',
+      id: 'niaz-ahmed', name: 'Dr. Niaz Ahmed', initials: 'NA', accent: '#14243D', group: 'expert',
+      badge: 'Academic Assessment & Review Team', title: 'Academic Expert – Assessment & Review',
       focus: ['Ph.D. in Political Science', '10+ Years of Research & Educational Experience'],
-      summary: 'Guides research-based evaluation of student progress and recommends improvements to programmes and teaching.',
+      summary: 'Placement assessments, academic evaluation and curriculum review — with a specialism in Indian history, political thought and society.',
       bio: [
-        'Dr. Niaz Ahmed serves as Director – Research & Academic Evaluation at ROOTORA ACADEMY. Bringing over ten years of experience in research and education, he contributes to the institution’s academic development through periodic student performance reviews, research-based evaluations and recommendations for improvement.',
-        'His responsibilities include reviewing learning outcomes, assessing academic progress, supporting research initiatives relating to Indian history, political thought, heritage and society, and recommending improvements to educational programmes and teaching methodologies.',
+        'Dr. Niaz Ahmed holds a Ph.D. in Political Science and brings more than ten years of research and educational experience to ROOTORA ACADEMY.',
+        'As a member of the Academic Assessment & Review Team, he supports student placement assessments, reviews students’ work and learning outcomes, carries out academic quality checks and curriculum review, and gives subject-specific guidance to teachers — particularly in Indian history, political thought, heritage and society.',
       ],
-      responsibilities: ['Periodic student performance reviews', 'Research-based evaluations', 'Reviewing learning outcomes and academic progress', 'Research on Indian history, political thought, heritage and society', 'Recommending improvements to programmes and teaching methods'],
-      authority: 'Research, student reviews and academic improvement',
+      responsibilities: ['Student placement assessments', 'Academic assessment and evaluation', 'Reviewing students’ work', 'Reviewing learning outcomes', 'Academic quality checks', 'Curriculum review', 'Specialist teaching sessions', 'Academic feedback', 'Subject guidance for teachers'],
+      authority: 'Works under the coordination of the Academic Director',
       stats: [['Ph.D.', 'Political Science'], ['10+', 'Years experience'], ['4', 'Skills reviewed']],
     },
   ];
-  R.leader = (id) => R.LEADERS.find((l) => l.id === id);
+  R.leader = (id) => R.LEADERS.find((l) => l.id === id) || R.EXPERTS.find((l) => l.id === id);
   R.FACULTY_TEAMS = [
     { name: 'Language Faculty', who: 'Hindi, Bengali & Assamese teachers', text: 'Live classes for every level.', icon: 'message', href: '#/teachers' },
     { name: 'Culture Faculty', who: 'History, literature & heritage', text: 'Storytelling, festivals and Roots of India.', icon: 'book', href: '#/heritage' },

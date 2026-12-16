@@ -3,23 +3,26 @@
   'use strict';
   const e = R.esc, I = R.icon;
 
-  const MENUS = {
-    learner: [['', 'Home'], ['classes', 'Classes'], ['progress', 'Progress'], ['subjects', 'History & Law'], ['community', 'Community'], ['fees', 'Fees'], ['inbox', 'Inbox'], ['profile', 'Settings']],
-    teacher: [['', 'Home'], ['schedule', 'Schedule'], ['availability', 'Availability'], ['students', 'Students'], ['materials', 'Materials'], ['profile', 'Profile'], ['inbox', 'Inbox']],
-    admin: [['', 'Home'], ['teachers', 'Teachers'], ['families', 'Families'], ['bookings', 'Classes'], ['emails', 'Emails'], ['messages', 'Messages']],
+  // Dashboard menus per role (exposed so feature modules can extend them)
+  const MENUS = R.MENUS = {
+    learner: [['', 'Home'], ['children', 'My Children'], ['classes', 'Classes & Schedule'], ['homework', 'Homework'], ['materials', 'Materials'], ['progress', 'Assessments'], ['reports', 'Monthly Reports'], ['subjects', 'Programmes'], ['community', 'Community'], ['fees', 'Payments & Plan'], ['support', 'Messages & Support'], ['inbox', 'Inbox'], ['profile', 'Settings']],
+    student: [['', 'My Day'], ['classes', 'My Classes'], ['subjects', 'My Subjects'], ['teachers', 'My Teachers'], ['timetable', 'My Timetable'], ['homework', 'My Homework'], ['materials', 'My Materials'], ['assessments', 'My Assessments'], ['progress', 'My Progress'], ['achievements', 'My Achievements'], ['certificates', 'My Certificates'], ['practice', 'Practice Zone']],
+    teacher: [['', 'Home'], ['schedule', 'Schedule'], ['availability', 'Availability'], ['students', 'My Students'], ['attendance', 'Attendance'], ['homework', 'Homework'], ['assessments', 'Assessments'], ['materials', 'Worksheets & Materials'], ['parents', 'Parent Messages'], ['profile', 'Profile'], ['inbox', 'Inbox']],
+    expert: [['', 'Home'], ['placements', 'Placement Assessments'], ['reviews', 'Work Reviews'], ['outcomes', 'Learning Outcomes'], ['curriculum', 'Curriculum Review'], ['guidance', 'Teacher Guidance']],
+    admin: [['', 'Overview'], ['enquiries', 'Admissions & Enquiries'], ['students', 'Students'], ['families', 'Parents'], ['faculty', 'Faculty Profiles'], ['staff', 'Staff & Permissions'], ['programmes', 'Programmes'], ['bookings', 'Class Schedule'], ['assignments', 'Assignments'], ['attendance', 'Attendance'], ['assessments', 'Assessments & Reports'], ['payments', 'Payments'], ['fees', 'Fees & Discounts'], ['content', 'Website Content'], ['notifications', 'Notifications'], ['complaints', 'Complaints & Support'], ['analytics', 'Reports & Analytics'], ['activity', 'Activity Log'], ['teachers', 'Demo Teachers'], ['emails', 'Emails'], ['messages', 'Messages']],
   };
-  const BASE = { learner: '#/learn', teacher: '#/teach', admin: '#/admin' };
+  const BASE = R.DASH_BASE = { learner: '#/learn', teacher: '#/teach', admin: '#/admin', student: '#/student', expert: '#/expert' };
 
   R.dashShell = (role, active, { title, sub = '', actions = '', body }) => {
     const me = R.me();
     const unread = R.db.state.emails.filter((m) => m.toUserId === me.id && !m.read).length;
     const toClose = role === 'teacher' ? R.db.state.bookings.filter((b) => b.teacherId === me.id && R.isPast(b) && b.status !== 'cancelled' && !b.attendance).length : 0;
     const pending = role === 'admin' ? R.db.state.users.filter((u) => u.role === 'teacher' && u.status === 'pending').length : 0;
-    const count = (k) => (k === 'inbox' ? unread : k === 'schedule' ? toClose : k === 'teachers' ? pending : 0);
+    const count = (k) => (k === 'inbox' ? unread : k === 'schedule' ? toClose : k === 'teachers' ? pending : (R.menuCount ? R.menuCount(role, k, me) : 0));
     const link = (k) => `${BASE[role]}${k ? `/${k}` : ''}`;
     return `<div class="dash">
       <aside class="side" aria-label="Dashboard">
-        <div style="margin-bottom:28px">${R.avatar(me, 'lg')}<div class="h3 mt-2">${e(me.name.split(' ')[0])}</div><div class="label muted">${role === 'learner' ? (me.learner.childName ? `Parent of ${e(me.learner.childName)}` : 'Learner') : role === 'teacher' ? 'Teacher' : 'Admin'}</div></div>
+        <div style="margin-bottom:28px">${R.avatar(me, 'lg')}<div class="h3 mt-2">${e(me.name.split(' ')[0])}</div><div class="label muted">${role === 'learner' ? (me.learner?.childName ? `Parent of ${e(me.learner.childName)}` : 'Parent') : ({ teacher: 'Teacher', student: 'Student', expert: 'Academic Expert', admin: 'CEO · Admin' })[role] || ''}</div></div>
         ${MENUS[role].map(([k, l]) => `<a class="si ${active === k ? 'active' : ''}" href="${link(k)}">${l}${count(k) && active !== k ? `<span class="count">${count(k)}</span>` : ''}</a>`).join('')}
         <div class="label muted" style="margin-top:auto">${e(R.tzLabel(me.tz))}<br>${R.tzAbbr(me.tz)}</div>
       </aside>

@@ -6,8 +6,8 @@
   // ---------- Artwork (drawn in SVG, recolours with the page accent) ----------
   let n = 0;
   const uid = () => `a${++n}`;
-  const LANG_ACCENT = { hi: '#FF5A1F', as: '#C2341B', bn: '#F29A2E' };
-  R.langAccent = (code) => LANG_ACCENT[code] || '#FF5A1F';
+  const LANG_ACCENT = { hi: '#B9674B', as: '#A9853F', bn: '#3E5C8A' };
+  R.langAccent = (code) => LANG_ACCENT[code] || '#B9674B';
   const star4 = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${fill}" d="M0-12C.6-3.6 3.6-.6 12 0 3.6.6.6 3.6 0 12-.6 3.6-3.6.6-12 0-3.6-.6-.6-3.6 0-12z"/>`;
 
   /** Hero: glossy black sphere with a native letter, wrapped in flowing accent ribbons. */
@@ -129,20 +129,20 @@
       <circle cx="130" cy="130" r="120" fill="url(#${k})"/><rect x="0" y="128.5" width="260" height="3" fill="url(#${k}l)"/>${star4(130, 130, 2.2, '#FFE9DF')}</svg>`;
   };
 
-  R.brandMark = (size = 36) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111"/><path d="M12 30V10h8.5c4.2 0 6.8 2.3 6.8 5.9 0 2.7-1.5 4.6-3.9 5.4L28.5 30h-5.3l-4.4-8.1H17V30zm5-12h3.2c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1H17z" fill="#fff"/><circle cx="31" cy="30" r="3.2" style="fill:var(--accent)"/></svg>`;
+  R.brandMark = (size = 36) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#14243D"/><path d="M20 8c-4 4-4 9 0 12 4-3 4-8 0-12z" fill="#C5A15A"/><path d="M20 20v12M20 26c-3 0-6 2-7 5M20 26c3 0 6 2 7 5M20 23c-2-.3-4 .5-5 2M20 23c2-.3 4 .5 5 2" stroke="#C5A15A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="31" cy="31" r="2.6" fill="#B9674B"/></svg>`;
 
   // ---------- Navigation ----------
   const NAV = [
     ['#/', 'Home'],
-    ['#/about', 'About', [['#/about', 'About Rootora', 'Who we are and what we do'], ['#/vision', 'Our Vision & Mission', 'Why Rootora exists'], ['#/leadership', 'Founders & Leadership', 'The people behind Rootora'], ['#/research', 'Research & Academic Development', 'How we measure and improve']]],
-    ['#/programs', 'Learn', [['#/programs', 'Our Academic Programmes', 'Levels, ages and certificate'], ['#/languages', 'Regional Languages & Culture', 'Hindi · Assamese · Bengali'], ['#/heritage', 'Indian History & Heritage', 'Roots of India'], ['#/timetable', 'Global Timetable', 'Group classes in your time zone']]],
-    ['#/faculty', 'Our Faculty'],
-    ['#/pricing', 'Pricing'],
+    ['#/about', 'About', [['#/about', 'About Us', 'Who we are, mission & vision'], ['#/leadership', 'Our Founders', 'Leadership of the academy'], ['#/assessment-team', 'Academic Assessment & Review Team', 'PhD-qualified academic experts'], ['#/care', 'How We Care', 'Every child matters']]],
+    ['#/programs', 'Programmes', [['#/languages', 'Language Academy', 'Assamese · Bengali · Hindi'], ['#/heritage', 'Indian History & Heritage', 'From the Indus Valley to today'], ['#/geography', 'Indian Geography', 'States, capitals, rivers & maps'], ['#/culture', 'Culture & Heritage', 'Festivals, arts and traditions'], ['#/levels', 'Learning Levels', 'Little Roots · Young Explorers · Heritage Scholars'], ['#/programs', 'All Programmes', 'Our four academic departments']]],
+    ['#/faculty', 'Our Teachers'],
+    ['#/how-it-works', 'Join', [['#/how-it-works', 'How It Works', 'How our online classes work'], ['#/pricing', 'Fees & Programmes', 'Group and private plans'], ['#/admissions', 'Admissions', 'Register & book a placement assessment'], ['#/timetable', 'Global Timetable', 'Class times in your time zone']]],
     ['#/contact', 'Contact'],
   ];
   R.NAV = NAV;
   const navFlat = () => NAV.flatMap(([h, l, sub]) => (sub ? sub.map(([sh, sl]) => [sh, sl]) : [[h, l]]));
-  R.dashHome = (u) => (u.role === 'teacher' ? '#/teach' : u.role === 'admin' ? '#/admin' : '#/learn');
+  R.dashHome = (u) => ({ teacher: '#/teach', admin: '#/admin', student: '#/student', expert: '#/expert' })[u.role] || '#/learn';
 
   R.navHtml = (path) => {
     const me = R.me();
@@ -155,9 +155,10 @@
              <a href="${R.dashHome(me)}">${I('grid', 18)} Dashboard</a>
              ${me.role !== 'admin' ? `<a href="${R.dashHome(me)}/inbox">${I('inbox', 18)} Inbox${unread ? ` <span class="tag tomato" style="margin-left:auto;height:22px">${unread}</span>` : ''}</a><a href="${R.dashHome(me)}/profile">${I('settings', 18)} Settings</a>` : ''}
              <button data-action="logout">${I('logout', 18)} Sign out</button></div></div>`
-      : `<a class="link hide-m" href="#/signin" style="margin-right:10px">Sign in</a><a class="btn sm hide-m" href="#/teachers">Book Free Class ${I('arrow', 16)}</a>`;
-    return `<header class="nav" id="nav"><div class="container bar">
-      <a href="#/" class="wordmark" aria-label="Rootora Academy home">${R.brandMark(36)}<span>Rootora Academy</span></a>
+      : `<a class="link hide-m" href="#/signin" style="margin-right:10px">Login</a><a class="btn sm accent hide-m" href="#/admissions">Book Assessment ${I('arrow', 16)}</a>`;
+    const ann = R.db.state.siteContent?.announcement;
+    return `${ann ? `<div class="announce">${e(ann)}</div>` : ''}<header class="nav" id="nav"><div class="container bar">
+      <a href="#/" class="wordmark" aria-label="Rootora Academy home">${R.brandMark(38)}<span>ROOTORA ACADEMY<small>Your Roots. Their Future.</small></span></a>
       <nav class="nav-links" aria-label="Main">${NAV.map(([h, l, sub]) => (sub
         ? `<div class="dd"><a href="${h}" class="${sub.some(([sh]) => isActive(sh)) ? 'active' : ''}">${l} ${I('chevD', 14)}</a><div class="dd-pop">${sub.map(([sh, sl, sd]) => `<a href="${sh}" class="dd-i"><b>${sl}</b><span>${sd}</span></a>`).join('')}</div></div>`
         : `<a href="${h}" class="${isActive(h) ? 'active' : ''}">${l}</a>`)).join('')}</nav>
@@ -165,29 +166,40 @@
       <button class="icon-btn burger" data-action="drawer" aria-label="Menu">${I('menu', 22)}</button>
     </div></header>
     <div class="drawer" id="drawer"><div class="panel">
-      <div class="row between"><span class="wordmark">${R.brandMark(34)} Rootora</span><button class="icon-btn" data-action="drawer" aria-label="Close">${I('x', 24)}</button></div>
+      <div class="row between"><span class="wordmark">${R.brandMark(34)} ROOTORA</span><button class="icon-btn" data-action="drawer" aria-label="Close">${I('x', 24)}</button></div>
       <nav class="mt-4" style="overflow-y:auto">${NAV.map(([h, l, sub]) => (sub ? `<div class="dl-group">${l}</div>${sub.map(([sh, sl]) => `<a class="dl sm" href="${sh}">${sl}</a>`).join('')}` : `<a class="dl" href="${h}">${l}</a>`)).join('')}</nav>
-      <div class="row wrap" style="margin-top:auto">${me ? `<a class="btn accent" href="${R.dashHome(me)}">Dashboard</a><button class="btn" data-action="logout">Sign out</button>` : `<a class="btn accent" href="#/teachers">Book Free Class</a><a class="btn" href="#/signin">Sign in</a>`}</div>
+      <div class="row wrap" style="margin-top:auto">${me ? `<a class="btn accent" href="${R.dashHome(me)}">Dashboard</a><button class="btn" data-action="logout">Sign out</button>` : `<a class="btn accent" href="#/admissions">Book Assessment</a><a class="btn light" href="#/signin">Login</a>`}</div>
     </div></div>`;
   };
 
-  R.ctaBanner = (title = 'Let’s Plant the <em>Roots</em> Together.', sub = 'Start with a free 30-minute class. No card needed.') => `<div class="cta" data-reveal>${R.glowStar()}
+  R.ctaBanner = (title = 'Let’s Plant the <em>Roots</em> Together.', sub = 'Start with a free placement assessment for your child.') => `<div class="cta" data-reveal>${R.glowStar()}
       <div style="position:relative"><div class="h3">${title}</div><p class="small" style="opacity:.7;margin:6px 0 0">${sub}</p></div>
-      <a class="btn accent" href="#/teachers" style="position:relative">Book Free Class ${I('arrow', 16)}</a></div>`;
+      <a class="btn gold" href="#/admissions" style="position:relative">Book Placement Assessment ${I('arrow', 16)}</a></div>`;
 
-  R.footerHtml = () => `<footer class="footer"><div class="container">
+  R.footerHtml = () => {
+    const C = R.CONTACT || {}; const soc = C.social || {};
+    const col = (t, links) => `<div><div class="label" style="color:var(--gold)">${t}</div><div class="footer-links mt-2" style="flex-direction:column;gap:10px">${links.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div></div>`;
+    const socials = [['instagram', 'Instagram', 'heart'], ['facebook', 'Facebook', 'users'], ['youtube', 'YouTube', 'play'], ['linkedin', 'LinkedIn', 'globe']].filter(([k]) => soc[k]);
+    return `<footer class="footer"><div class="container">
       ${R.ctaBanner()}
-      <div class="top">
-        <a href="#/" class="wordmark">${R.brandMark(36)}<span>Rootora Academy</span></a>
-        <div class="footer-links">${navFlat().filter(([h], i, arr) => arr.findIndex(([x]) => x === h) === i).map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
-        <div class="social"><a href="#/contact" aria-label="Email">${I('mail', 17)}</a><a href="#/contact" aria-label="WhatsApp">${I('message', 17)}</a><a href="#/contact" aria-label="YouTube">${I('play', 17)}</a><a href="#/contact" aria-label="Instagram">${I('heart', 17)}</a></div>
+      <div class="grid mt-6" style="grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px" id="footGrid">
+        <div><a href="#/" class="wordmark">${R.brandMark(40)}<span style="color:#fff">ROOTORA ACADEMY<small>Your Roots. Their Future.</small></span></a>
+          <p class="small muted mt-2" style="max-width:20rem">Indian languages, history, geography and heritage — live online for children around the world.</p>
+          <div class="small mt-2" style="display:grid;gap:6px">${C.email ? `<a href="mailto:${C.email}">${I('mail', 15)} ${C.email}</a>` : ''}${C.whatsapp ? `<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">${I('message', 15)} WhatsApp</a>` : ''}</div>
+          ${socials.length ? `<div class="social mt-2">${socials.map(([k, l, ic]) => `<a href="${soc[k]}" target="_blank" rel="noopener" aria-label="${l}">${I(ic, 17)}</a>`).join('')}</div>` : ''}</div>
+        ${col('Academy', [['#/about', 'About Us'], ['#/leadership', 'Our Founders'], ['#/faculty', 'Our Teachers'], ['#/assessment-team', 'Assessment & Review Team'], ['#/care', 'How We Care']])}
+        ${col('Programmes', [['#/languages', 'Language Academy'], ['#/heritage', 'History & Heritage'], ['#/geography', 'Indian Geography'], ['#/culture', 'Culture & Heritage'], ['#/levels', 'Learning Levels']])}
+        ${col('Families', [['#/how-it-works', 'How It Works'], ['#/pricing', 'Fees & Programmes'], ['#/admissions', 'Admissions'], ['#/signin', 'Parent Dashboard'], ['#/signin?role=student', 'Student Dashboard'], ['#/signin?role=teacher', 'Teacher Dashboard'], ['#/contact', 'Contact Us']])}
+        ${col('Policies', [['#/policy/privacy', 'Privacy Policy'], ['#/policy/terms', 'Terms & Conditions'], ['#/policy/refund', 'Refund & Cancellation'], ['#/policy/safeguarding', 'Child Safeguarding'], ['#/policy/consent', 'Parent Consent'], ['#/policy/data', 'Data Protection']])}
       </div>
-      <div class="row between wrap mt-2 small muted"><span>© ${new Date().getFullYear()} Rootora Academy · Demo with sample data</span><span>Read · Write · <b class="accent-text">Speak</b></span></div>
-    </div></footer>`;
+      <div class="row between wrap small muted" style="border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px"><span>© ${new Date().getFullYear()} ROOTORA ACADEMY · Preview site — dashboards use sample data</span><span style="color:var(--gold)">Your Roots. Their Future.</span></div>
+    </div></footer>
+    ${C.whatsapp ? `<a class="wa-float" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${I('message', 24)}</a>` : ''}`;
+  };
 
   R.demoBarHtml = () => {
     const me = R.me();
-    const opts = [[null, 'Visitor', 'Public website'], ['u1', 'Parent · Priya', 'Learner dashboard'], ['t3', 'Teacher · Moumita', 'Teacher dashboard'], ['a1', 'Admin', 'Academy overview']];
+    const opts = [[null, 'Visitor', 'Public website'], ['u1', 'Parent · Priya', 'Parent dashboard'], ['s1', 'Student · Aarav', 'Child-friendly student dashboard'], ['t3', 'Teacher · Moumita', 'Teacher dashboard'], ['x1', 'Academic Expert · Dr. Niaz', 'Assessment & review dashboard'], ['a1', 'CEO · Jabir', 'Admin — whole organisation']];
     return `<div class="demo" id="demoBar"><div class="demo-pop">
       <div class="label muted" style="padding:10px 14px 6px">View demo as</div>
       ${opts.map(([u, t, s]) => `<button class="${(me?.id || null) === u ? 'on' : ''}" data-action="demo-as" data-uid="${u || ''}"><b class="small">${t}</b><div class="tiny muted">${s}</div></button>`).join('')}
@@ -210,7 +222,7 @@
 
   R.langPanel = (l, { d = 0 } = {}) => `<a href="#/languages/${l.code}" class="lang" style="--d:${d}" data-reveal>
       <div class="body"><span class="ic">${I(l.code === 'hi' ? 'book' : l.code === 'as' ? 'music' : 'pen', 16)}</span>
-        <div class="t">${l.name}<br>Programme</div><div class="s">${e(l.tagline)} · ${R.teachers({ language: l.code }).length} teachers</div></div>
+        <div class="t">${l.name}<br>Programme</div><div class="s">${e(l.tagline)} · Beginner to advanced</div></div>
       <span class="circle-btn go">${I('arrowUR', 16)}</span>
       <div class="art">${R.langArt(l)}</div>
     </a>`;
@@ -313,7 +325,7 @@
     </article>`;
 
   R.authorityTable = () => `<div class="table-wrap" data-reveal><table class="table"><thead><tr><th>Position</th><th>Authority</th><th></th></tr></thead><tbody>
-      ${R.LEADERS.map((p) => `<tr><td><div class="row">${R.avatar({ name: p.initials.split('').join(' '), accent: 'indigo' }, 'sm')}<div><b>${e(p.name)}</b><div class="tiny muted">${e(p.title)}</div></div></div></td><td>${e(p.authority)}</td><td style="text-align:right"><a class="link" href="#/leadership/${p.id}">Profile ${I('arrowUR', 14)}</a></td></tr>`).join('')}
+      ${[...R.LEADERS, ...(R.EXPERTS || [])].map((p) => `<tr><td><div class="row">${R.avatar({ name: p.initials.split('').join(' '), accent: 'indigo' }, 'sm')}<div><b>${e(p.name)}</b><div class="tiny muted">${e(p.title)}</div></div></div></td><td>${e(p.authority)}</td><td style="text-align:right"><a class="link" href="#/leadership/${p.id}">Profile ${I('arrowUR', 14)}</a></td></tr>`).join('')}
     </tbody></table></div>`;
 
   R.whenTile = (iso, tz) => `<div class="when"><div class="d">${R.fmt(iso, tz, { day: 'numeric' })}</div><div class="m">${R.fmt(iso, tz, { month: 'short' })}</div></div>`;

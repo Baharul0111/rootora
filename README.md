@@ -1,12 +1,15 @@
-# Rootora Academy — website demo
+# ROOTORA ACADEMY — website demo
 
 **Your Roots. Their Future.**
-Live Hindi, Assamese and Bengali classes for children of Indian families in the US.
+An international online academy for Indian languages (Assamese, Bengali, Hindi), Indian history, Indian geography and Indian culture & heritage — for children of Indian-origin families worldwide.
 
-This is a **clickable demo** of the full product: a public website plus a **parent/learner dashboard**, a **teacher dashboard** and an **admin dashboard**. It has no server and no real database. Everything runs in the browser using sample data, and any changes you make in the demo (bookings, reviews, profile edits) are saved in your browser's local storage.
+This is a **clickable demo** of the full platform: the public website plus **parent**, **student**, **teacher**, **academic expert** and **CEO/admin** dashboards, interactive alphabet lessons (with tracing), an interactive India map with a states & capitals quiz, admissions with placement assessment and demo payment, homework, monthly progress reports, receipts, complaints, notifications and an activity log.
 
-- No installation and no build step. It's plain HTML, CSS and JavaScript.
-- It runs on **GitHub Pages**, from a local folder, or by double-clicking `index.html`.
+**It is a demo, not the production product.** There is no server and no real database. Everything runs in the browser with sample data and is saved in the browser's local storage. No real payments, emails or video links are created. Use **Login → Demo accounts** or the **Demo** button (bottom-right) to switch roles, and **Reset demo data** to start again.
+
+- Content (text, FAQ, policies, contact details) lives in `js/content.js`. Official email, WhatsApp and social links go in `R.CONTACT`.
+- Alphabet vocabulary is in `js/learn-tools.js` and must be checked by the Academic Director before launch. Recorded pronunciation files can be added via `R.AUDIO`.
+- Sample teacher profiles in the booking demo are fictional; real verified profiles are added from **Admin → Faculty Profiles**.
 
 ---
 
